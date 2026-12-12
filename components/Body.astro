@@ -1,0 +1,14 @@
+---
+import DevelopmentBanner from './DevelopmentBanner.astro'
+
+interface Props {
+  class?: string
+}
+
+let { props } = Astro
+---
+
+<body {...props}>
+  <DevelopmentBanner />
+  <slot />
+</body>

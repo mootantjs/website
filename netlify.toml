@@ -1,0 +1,8 @@
+[build]
+  command = "pnpm run build"
+  publish = "dist"
+  edge_functions = "netlify/edge-functions"
+
+[dev]
+  command = "pnpm run start:astro"
+  targetPort = 3000
