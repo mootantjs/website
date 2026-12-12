@@ -181,9 +181,9 @@ pnpm test:types     # TypeScript
 pnpm test:usage     # Unused files, exports and dependencies (knip)
 ```
 
-The Test workflow runs these checks and the build for each pull request. A push
-to `main` runs Deploy: the same checks and the build, then a production deploy
-to Netlify. A failed check stops the deploy.
+The Test workflow runs these checks and the build for each pull request and each
+push to `main`. After a push, Deploy waits for that Test run and sends its build
+to Netlify as a production deploy. A failed check stops the deploy.
 
 ## Commits and Pull Requests
 
