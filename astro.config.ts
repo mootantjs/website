@@ -68,9 +68,7 @@ export default defineConfig({
   security: {
     csp: {
       scriptDirective: {
-        hashes: getInlineScriptHashes(
-          new URL('inline-scripts/', import.meta.url),
-        ),
+        hashes: getInlineScriptHashes(new URL('client/', import.meta.url)),
         resources: ["'self'", 'cdn.usefathom.com'],
       },
       styleDirective: {

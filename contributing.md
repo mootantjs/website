@@ -34,13 +34,13 @@ The dev server does not watch `node_modules`. Restart it after updating Mootant.
 
 ```
 website/
+├── client/           # Scripts inlined into pages, hashed for the CSP
 ├── components/       # Astro components and captured CLI output (*.ansi)
 ├── content/          # Pages: guide, reports, advanced, mutators, community
 │   └── community/    # changelog.md and contributing.md copied from Mootant
 ├── data/             # Numbers and texts shared by pages
 ├── demo/             # Sample shop of the demo report and the screenshots
 ├── icons/            # Icons and logos
-├── inline-scripts/   # Scripts inlined into pages, hashed for the CSP
 ├── layouts/          # Page layouts
 ├── netlify/          # Edge function for Markdown negotiation
 ├── pages/            # Routes, Markdown endpoints and /.well-known
