@@ -122,7 +122,7 @@ have already seen it during an earlier mutant's run.
 
 Mootant may miss a test that loads a mutated file only through:
 
-- A computed `import()`.
+- A computed `import()` outside the test file, such as in a helper.
 - A `vi.mock` whose `__mocks__` file loads the original module.
 - A `vi.mock` with an inline factory that has no parameters and does not call
   `importActual` directly, even if a helper loads the original module.
