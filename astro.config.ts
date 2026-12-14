@@ -3,7 +3,7 @@ import {
   transformerNotationDiff,
 } from '@shikijs/transformers'
 import { rehypeHeadingIds, unified } from '@astrojs/markdown-remark'
-import { rehypeSearchSections, shikiTheme } from '@mootant/ui'
+import { rehypeSearchSections, shikiTheme } from '@mootant/design'
 import { svgoOptimizer, defineConfig } from 'astro/config'
 import rehypeExternalLinks from 'rehype-external-links'
 import { browserslistToTargets } from 'lightningcss'

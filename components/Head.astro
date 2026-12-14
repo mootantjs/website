@@ -1,6 +1,6 @@
 ---
-import Head from '@mootant/ui/components/Head.astro'
-import '@mootant/ui/styles/index.css'
+import Head from '@mootant/design/components/Head.astro'
+import '@mootant/design/styles/index.css'
 
 import Analytics from './Analytics.astro'
 
@@ -142,7 +142,7 @@ let isProduction = import.meta.env.PROD
   {isProduction && <Analytics />}
 
   <script>
-    import { onTrack } from '@mootant/ui/client'
+    import { onTrack } from '@mootant/design/client'
 
     import { track } from '../utils/track'
 

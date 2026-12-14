@@ -46,13 +46,13 @@ website/
 ├── plugins/          # Remark, rehype and Astro plugins
 ├── public/           # Static files, brand files and report screenshots
 ├── scripts/          # Report screenshots and the sync of Mootant files
-├── styles/           # Additions of the site to the styles of @mootant/ui
+├── styles/           # Additions of the site to the styles of @mootant/design
 └── utils/            # Helpers of pages and endpoints
 ```
 
 The shared components, design tokens, styles, icons and fonts come from
-`@mootant/ui`. Components of the site in `components/` pass the site's data to
-some of them, such as the links of `Header` and `Footer`.
+`@mootant/design`. Components of the site in `components/` pass the site's data
+to some of them, such as the links of `Header` and `Footer`.
 
 ## What Comes from Mootant
 
@@ -141,7 +141,7 @@ and stops the demo. Never commit the linked state, CI cannot install it.
 ## Shared Files
 
 The HTML report of Mootant uses the design of the site. Its design tokens,
-fonts, icons and wordmark follow `@mootant/ui`, not this repository.
+fonts, icons and wordmark follow `@mootant/design`, not this repository.
 
 The site uses a few helpers of Mootant and keeps its own copies, so check them
 when they change. The commands run from this repository with mootantjs/mootant

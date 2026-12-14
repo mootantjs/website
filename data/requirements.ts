@@ -1,9 +1,9 @@
 import { peerDependencies, engines } from 'mootant/package.json'
-import IconHexagon from '@mootant/ui/icons/hexagon.svg'
-import IconNodejs from '@mootant/ui/icons/nodejs.svg'
-import IconVitest from '@mootant/ui/icons/vitest.svg'
-import IconMocha from '@mootant/ui/icons/mocha.svg'
-import IconJest from '@mootant/ui/icons/jest.svg'
+import IconHexagon from '@mootant/design/icons/hexagon.svg'
+import IconNodejs from '@mootant/design/icons/nodejs.svg'
+import IconVitest from '@mootant/design/icons/vitest.svg'
+import IconMocha from '@mootant/design/icons/mocha.svg'
+import IconJest from '@mootant/design/icons/jest.svg'
 
 /**
  * Node.js, which Mootant runs on. It takes its versions from `engines` in

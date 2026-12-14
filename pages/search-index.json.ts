@@ -1,9 +1,9 @@
-import type { SearchDocument, SearchSection } from '@mootant/ui'
+import type { SearchDocument, SearchSection } from '@mootant/design'
 import type { CollectionEntry } from 'astro:content'
 import type { APIRoute } from 'astro'
 
 import { getCollection, render } from 'astro:content'
-import { getSearchDocuments } from '@mootant/ui'
+import { getSearchDocuments } from '@mootant/design'
 
 import { frontmatter as contributingPage } from '../content/community/contributing.md'
 import { frontmatter as changelogPage } from '../content/community/changelog.md'
