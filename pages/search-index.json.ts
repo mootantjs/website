@@ -1,10 +1,9 @@
+import type { SearchDocument, SearchSection } from '@mootant/ui'
 import type { CollectionEntry } from 'astro:content'
 import type { APIRoute } from 'astro'
 
 import { getCollection, render } from 'astro:content'
-
-import type { SearchSection } from '../plugins/rehype-search-sections'
-import type { SearchDocument } from '../utils/search-document'
+import { getSearchDocuments } from '@mootant/ui'
 
 import { frontmatter as contributingPage } from '../content/community/contributing.md'
 import { frontmatter as changelogPage } from '../content/community/changelog.md'
@@ -43,17 +42,17 @@ export const GET: APIRoute = async () => {
     ...getPageDocuments(agentSkillPage, '/agent-skill'),
     ...getPageDocuments(advancedPage, '/advanced'),
     ...getPageDocuments(communityPage, '/community'),
-    ...getDocuments(
+    ...getSearchDocuments(
       brandingPage['searchSections'] as SearchSection[],
       communityPages.branding.url,
       ['Community', communityPages.branding.title],
     ),
-    ...getDocuments(
+    ...getSearchDocuments(
       contributingPage['searchSections'] as SearchSection[],
       communityPages.contributing.url,
       ['Community', communityPages.contributing.title],
     ),
-    ...getDocuments(
+    ...getSearchDocuments(
       changelogPage['searchSections'] as SearchSection[],
       communityPages.changelog.url,
       ['Community', communityPages.changelog.title],
@@ -79,32 +78,11 @@ async function getEntryDocuments(
 ): Promise<SearchDocument[]> {
   let { remarkPluginFrontmatter } = await render(entry)
   let group = pages.find(({ links }) => links.some(link => link.url === url))
-  return getDocuments(
+  return getSearchDocuments(
     remarkPluginFrontmatter['searchSections'] as SearchSection[],
     url,
     group ? [group.title, entry.data.title] : [entry.data.title],
   )
-}
-
-/**
- * Turns the sections of one docs page into search documents.
- *
- * @param sections - Sections of the page.
- * @param url - Address of the page.
- * @param titles - Titles above the page's own headings, the page title last.
- * @returns Search documents of the page, in its order.
- */
-function getDocuments(
-  sections: SearchSection[],
-  url: string,
-  titles: string[],
-): SearchDocument[] {
-  return sections.map(({ headings, text, id }) => ({
-    titles: [...titles, ...headings].slice(0, -1),
-    title: headings.at(-1) ?? titles.at(-1)!,
-    url: id ? `${url}#${id}` : url,
-    text,
-  }))
 }
 
 /**
@@ -120,7 +98,9 @@ function getPageDocuments(
   frontmatter: Record<string, unknown>,
   url: string,
 ): SearchDocument[] {
-  return getDocuments(frontmatter['searchSections'] as SearchSection[], url, [
-    String(frontmatter['title']),
-  ])
+  return getSearchDocuments(
+    frontmatter['searchSections'] as SearchSection[],
+    url,
+    [String(frontmatter['title'])],
+  )
 }

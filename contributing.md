@@ -40,16 +40,19 @@ website/
 │   └── community/    # changelog.md and contributing.md copied from Mootant
 ├── data/             # Numbers and texts shared by pages
 ├── demo/             # Sample shop of the demo report and the screenshots
-├── icons/            # Icons and logos
 ├── layouts/          # Page layouts
 ├── netlify/          # Edge function for Markdown negotiation
 ├── pages/            # Routes, Markdown endpoints and /.well-known
 ├── plugins/          # Remark, rehype and Astro plugins
-├── public/           # Static files, fonts and report screenshots
+├── public/           # Static files, brand files and report screenshots
 ├── scripts/          # Report screenshots and the sync of Mootant files
-├── styles/           # Design tokens and base styles
+├── styles/           # Additions of the site to the styles of @mootant/ui
 └── utils/            # Helpers of pages and endpoints
 ```
+
+The shared components, design tokens, styles, icons and fonts come from
+`@mootant/ui`. Components of the site in `components/` pass the site's data to
+some of them, such as the links of `Header` and `Footer`.
 
 ## What Comes from Mootant
 
@@ -137,20 +140,12 @@ and stops the demo. Never commit the linked state, CI cannot install it.
 
 ## Shared Files
 
-The HTML report of Mootant uses the design of the site, and the site uses a few
-helpers of Mootant. Each repository keeps its own copies, so check them when
-they change. The commands run from this repository with mootantjs/mootant cloned
-next to it, and print nothing when the copies match.
+The HTML report of Mootant uses the design of the site. Its design tokens,
+fonts, icons and wordmark follow `@mootant/ui`, not this repository.
 
-Design tokens, fonts, icons and the wordmark come from this repository. After
-changing one of them, copy it into `cli/html/` of mootantjs/mootant:
-
-```bash
-for f in scrollbar colors spaces fonts sizes base; do cmp styles/$f.css ../mootant/cli/html/styles/$f.css; done
-for f in jetbrains-mono sora-regular sora-bold; do cmp public/fonts/$f.woff2 ../mootant/cli/html/fonts/$f.woff2; done
-for f in ../mootant/cli/html/icons/*.svg; do cmp "$f" "icons/${f##*/}"; done
-sed -n '9,30p' components/Wordmark.astro | sed '3d;6d' | cmp - ../mootant/cli/html/wordmark.svg
-```
+The site uses a few helpers of Mootant and keeps its own copies, so check them
+when they change. The commands run from this repository with mootantjs/mootant
+cloned next to it, and print nothing when the copies match.
 
 `narrow-change`, `is-joined`, `escape-html`, `is-kebab-case-name` and
 `get-changed-range` in `utils/` come from mootantjs/mootant. On each update,

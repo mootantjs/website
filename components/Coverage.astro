@@ -1,9 +1,10 @@
 ---
+import Typography from '@mootant/ui/components/Typography.astro'
+import Container from '@mootant/ui/components/Container.astro'
+import Lead from '@mootant/ui/components/Lead.astro'
+
 import { getChangedRange } from '../utils/get-changed-range'
-import Typography from './Typography.astro'
-import Container from './Container.astro'
 import { COVERAGE } from '../data/home'
-import Lead from './Lead.astro'
 
 let { mutation, coverage, title, lead } = COVERAGE
 

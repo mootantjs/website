@@ -1,11 +1,8 @@
 ---
-import themeScript from '../client/theme.js?raw'
+import Head from '@mootant/ui/components/Head.astro'
+import '@mootant/ui/styles/index.css'
+
 import Analytics from './Analytics.astro'
-import '../styles/base.css'
-import '../styles/fonts.css'
-import '../styles/sizes.css'
-import '../styles/colors.css'
-import '../styles/spaces.css'
 
 interface Props {
   type?: 'article' | 'website'
@@ -14,12 +11,14 @@ interface Props {
   title?: string
 }
 
+let { type = 'website', description, keywords, title } = Astro.props
+let websiteName = 'Mootant'
+
 /* The build uses format 'file', so the homepage pathname is '/index.html'. */
 let canonicalPathname = Astro.url.pathname.replace(/\.html$/u, '')
 if (canonicalPathname === '/index') {
   canonicalPathname = '/'
 }
-let canonicalURL = new URL(canonicalPathname, Astro.site)
 
 /* The Markdown version of a page, which agents read, has `.md` at the end. */
 let markdownURL = new URL(
@@ -29,38 +28,25 @@ let markdownURL = new URL(
   Astro.site,
 )
 
-let { type = 'website', description, keywords, title } = Astro.props
-let websiteName = 'Mootant'
-
-let pageTitle = title ? `${title} | ${websiteName}` : websiteName
-if (title && canonicalPathname === '/') {
-  pageTitle = `${websiteName} | ${title}`
-}
-
 let image = new URL(
   `${canonicalPathname === '/' ? '' : canonicalPathname}/open-graph.png`,
   Astro.site,
 )
-let author = 'Azat S.'
 
 let isProduction = import.meta.env.PROD
 ---
 
-<head>
-  <meta charset="utf-8" />
-  <meta
-    content="width=device-width,initial-scale=1"
-    name="viewport"
-  />
-  <meta
-    content="light dark"
-    name="color-scheme"
-  />
-  <meta
-    name="theme-color"
-    content="#f4f2ec"
-  />
-
+<Head
+  imageAlt={`Cover for ${title ?? websiteName}`}
+  siteName={websiteName}
+  author="Azat S."
+  {description}
+  {keywords}
+  {image}
+  {title}
+  {type}
+  csp
+>
   <link
     media="(prefers-color-scheme: light)"
     href="/favicon-light.ico"
@@ -95,34 +81,8 @@ let isProduction = import.meta.env.PROD
   />
 
   <link
-    href="/fonts/sora-regular.woff2"
-    type="font/woff2"
-    rel="preload"
-    crossorigin
-    as="font"
-  />
-  <link
-    href="/fonts/sora-bold.woff2"
-    type="font/woff2"
-    rel="preload"
-    crossorigin
-    as="font"
-  />
-  <link
-    href="/fonts/jetbrains-mono.woff2"
-    type="font/woff2"
-    rel="preload"
-    crossorigin
-    as="font"
-  />
-
-  <link
     href="/sitemap-index.xml"
     rel="sitemap"
-  />
-  <link
-    href={canonicalURL}
-    rel="canonical"
   />
   <link
     type="text/markdown"
@@ -142,44 +102,6 @@ let isProduction = import.meta.env.PROD
     rel="me"
   />
 
-  <title>{pageTitle}</title>
-  <meta
-    content={description}
-    name="description"
-  />
-  <meta
-    content={author}
-    name="author"
-  />
-
-  <meta
-    property="og:locale"
-    content="en"
-  />
-  <meta
-    property="og:type"
-    content={type}
-  />
-  <meta
-    content={canonicalURL}
-    property="og:url"
-  />
-  <meta
-    property="og:site_name"
-    content={websiteName}
-  />
-  <meta
-    property="og:title"
-    content={pageTitle}
-  />
-  <meta
-    property="og:description"
-    content={description}
-  />
-  <meta
-    property="og:image"
-    content={image}
-  />
   <meta
     property="og:image:type"
     content="image/png"
@@ -192,23 +114,8 @@ let isProduction = import.meta.env.PROD
     property="og:image:height"
     content="630"
   />
-  <meta
-    content={`Cover for ${title ?? websiteName}`}
-    property="og:image:alt"
-  />
-
   {type === 'article' && (
     <>
-      <meta
-        property="article:author"
-        content={author}
-      />
-      {keywords?.map(keyword => (
-        <meta
-          property="article:tag"
-          content={keyword}
-        />
-      ))}
       <meta
         property="article:section"
         content="Technology"
@@ -219,15 +126,6 @@ let isProduction = import.meta.env.PROD
       />
     </>
   )}
-
-  <meta
-    content="summary_large_image"
-    name="twitter:card"
-  />
-  <meta
-    content={canonicalURL}
-    name="twitter:url"
-  />
   <meta
     content="@mootantjs"
     name="twitter:site"
@@ -237,51 +135,19 @@ let isProduction = import.meta.env.PROD
     content="@azat_io_en"
   />
   <meta
-    name="twitter:title"
-    content={pageTitle}
-  />
-  <meta
-    name="twitter:description"
-    content={description}
-  />
-  <meta
-    name="twitter:image"
-    content={image}
-  />
-  <meta
     content="@mootantjs@mastodon.social"
     name="fediverse:creator"
   />
 
-  <script
-    set:html={themeScript}
-    is:inline
-  />
   {isProduction && <Analytics />}
 
   <script>
+    import { onTrack } from '@mootant/ui/client'
+
     import { track } from '../utils/track'
 
-    /* Links and buttons name their event in `data-track`, so listeners on the
-       document serve them on every page. */
-    let trackElement = (target: EventTarget | null, selector: string): void => {
-      let name = (target as Element).closest<HTMLElement>(selector)?.dataset[
-        'track'
-      ]
-      if (name) {
-        track(name)
-      }
-    }
-
-    document.addEventListener('click', event => {
-      trackElement(event.target, '[data-track]')
-    })
-
-    /* A middle click opens a link in a new tab and sends no click. */
-    document.addEventListener('auxclick', event => {
-      if (event.button === 1) {
-        trackElement(event.target, 'a[data-track]')
-      }
-    })
+    /* Components report what a user does, and links and buttons name their
+       event in `data-track`: both go to Fathom. */
+    onTrack(track)
   </script>
-</head>
+</Head>

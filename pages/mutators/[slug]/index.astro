@@ -1,9 +1,9 @@
 ---
 import type { CollectionEntry } from 'astro:content'
 
+import MutantDiff from '@mootant/ui/components/MutantDiff.astro'
 import { getCollection, render } from 'astro:content'
 
-import MutantDiff from '../../../components/MutantDiff.astro'
 import ContentLayout from '../../../layouts/Content.astro'
 
 type Props = CollectionEntry<'mutators'>

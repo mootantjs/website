@@ -1,22 +1,25 @@
 ---
 import type { MarkdownHeading } from 'astro'
 
+import TableOfContents from '@mootant/ui/components/TableOfContents.astro'
+import Container from '@mootant/ui/components/Container.astro'
+import Html from '@mootant/ui/components/Html.astro'
+
 import ContentAdditionalPages from '../components/Content/ContentAdditionalPages.astro'
 import ContentMarkdownLink from '../components/Content/ContentMarkdownLink.astro'
 import ContentEditLink from '../components/Content/ContentEditLink.astro'
 import ContentOutline from '../components/Content/ContentOutline.astro'
 import ContentFooter from '../components/Content/ContentFooter.astro'
-import TableOfContents from '../components/TableOfContents.astro'
 import Sidebar from '../components/Sidebar/Sidebar.astro'
 import Breadcrumbs from '../components/Breadcrumbs.astro'
-import Container from '../components/Container.astro'
 import Header from '../components/Header.astro'
 import Footer from '../components/Footer.astro'
 import Head from '../components/Head.astro'
-import Html from '../components/Html.astro'
 import Body from '../components/Body.astro'
+import '@mootant/ui/styles/article.css'
+
 import '../styles/article.css'
-import '../styles/scrollbar.css'
+import '@mootant/ui/styles/scrollbar.css'
 
 interface Props {
   keywords?: undefined | string[]

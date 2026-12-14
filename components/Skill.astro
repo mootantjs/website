@@ -1,11 +1,13 @@
 ---
+import Typography from '@mootant/ui/components/Typography.astro'
+import Container from '@mootant/ui/components/Container.astro'
+import Command from '@mootant/ui/components/Command.astro'
+import Logo from '@mootant/ui/components/Logo.astro'
+
+import { getCopyEvent } from '../utils/get-copy-event'
 import output from './skill-session.ansi?raw'
-import Typography from './Typography.astro'
-import Container from './Container.astro'
 import Terminal from './Terminal.astro'
-import Command from './Command.astro'
 import { SKILL } from '../data/home'
-import Logo from './Logo.astro'
 ---
 
 <section class="skill">
@@ -31,6 +33,7 @@ import Logo from './Logo.astro'
         </Typography>
       ))}
       <Command
+        copyEvent={getCopyEvent(SKILL.install)}
         command={SKILL.install}
         class="install"
       />

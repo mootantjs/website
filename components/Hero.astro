@@ -1,11 +1,13 @@
 ---
-import Typography from './Typography.astro'
+import Typography from '@mootant/ui/components/Typography.astro'
+import Container from '@mootant/ui/components/Container.astro'
+import Command from '@mootant/ui/components/Command.astro'
+import Button from '@mootant/ui/components/Button.astro'
+
+import { getCopyEvent } from '../utils/get-copy-event'
 import output from './hero-output.ansi?raw'
-import Container from './Container.astro'
 import Terminal from './Terminal.astro'
-import Command from './Command.astro'
 import { HERO } from '../data/home'
-import Button from './Button.astro'
 ---
 
 <section class="hero">
@@ -30,28 +32,33 @@ import Button from './Button.astro'
       </Typography>
       <div class="actions">
         <div class="buttons">
-          <Button
-            data-track="getting started: opened from hero"
-            href="/guide/getting-started"
-            color="primary"
-            tag="a"
-            full
-          >
-            Get Started
-          </Button>
-          <Button
-            href="https://github.com/mootantjs/mootant"
-            data-track="github: opened from hero"
-            rel="noopener noreferrer"
-            color="secondary"
-            target="_blank"
-            tag="a"
-            full
-          >
-            View on GitHub
-          </Button>
+          <div class="action">
+            <Button
+              data-track="getting started: opened from hero"
+              href="/guide/getting-started"
+              color="primary"
+              tag="a"
+              full
+            >
+              Get Started
+            </Button>
+          </div>
+          <div class="action">
+            <Button
+              href="https://github.com/mootantjs/mootant"
+              data-track="github: opened from hero"
+              rel="noopener noreferrer"
+              color="secondary"
+              target="_blank"
+              tag="a"
+              full
+            >
+              View on GitHub
+            </Button>
+          </div>
         </div>
         <Command
+          copyEvent={getCopyEvent(HERO.install)}
           command={HERO.install}
           class="install"
         />
@@ -107,6 +114,14 @@ import Button from './Button.astro'
     display: flex;
     flex-flow: row wrap;
     gap: var(--space-m);
+  }
+
+  .action {
+    inline-size: 180px;
+
+    @media (width >= 480px) {
+      inline-size: 200px;
+    }
   }
 
   .install {

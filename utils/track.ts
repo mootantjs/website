@@ -5,7 +5,8 @@
  *
  * How often events count:
  *
- * - Links, through `data-track`, and copies, through `data-event`: every time.
+ * - Links, through `data-track`, and copies, through `copyEvent` of `Command` and
+ *   `data-event` of code blocks: every time.
  * - Widgets, through `trackOnce`: once per element, so once per page view.
  * - `search: nothing found`: when the search closes on an empty result.
  * - `search: failed`: once per page view, since every input tries to load the

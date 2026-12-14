@@ -3,6 +3,7 @@ import {
   transformerNotationDiff,
 } from '@shikijs/transformers'
 import { rehypeHeadingIds, unified } from '@astrojs/markdown-remark'
+import { rehypeSearchSections, shikiTheme } from '@mootant/ui'
 import { svgoOptimizer, defineConfig } from 'astro/config'
 import rehypeExternalLinks from 'rehype-external-links'
 import { browserslistToTargets } from 'lightningcss'
@@ -12,7 +13,6 @@ import sitemap from '@astrojs/sitemap'
 import mdx from '@astrojs/mdx'
 
 import { getInlineScriptHashes } from './plugins/get-inline-script-hashes'
-import { rehypeSearchSections } from './plugins/rehype-search-sections'
 import { rehypeHeadingAnchors } from './plugins/rehype-heading-anchors'
 import { rehypeMutantChanges } from './plugins/rehype-mutant-changes'
 import { rehypeCopyButtons } from './plugins/rehype-copy-buttons'
@@ -23,7 +23,6 @@ import { remarkPageLead } from './plugins/remark-page-lead'
 import { watchMarkdown } from './plugins/watch-markdown'
 import { rehypeTables } from './plugins/rehype-tables'
 import { reportDemo } from './plugins/report-demo'
-import { shikiTheme } from './utils/shiki-theme'
 
 let site = 'https://mootant.org'
 

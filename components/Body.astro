@@ -1,14 +1,14 @@
 ---
-import DevelopmentBanner from './DevelopmentBanner.astro'
+import type { HTMLAttributes } from 'astro/types'
 
-interface Props {
-  class?: string
-}
+import Body from '@mootant/ui/components/Body.astro'
 
-let { props } = Astro
+type Props = HTMLAttributes<'body'>
 ---
 
-<body {...props}>
-  <DevelopmentBanner />
+<Body {...Astro.props}>
+  <Fragment slot="banner">
+    Mootant is in early development. Expect breaking changes.
+  </Fragment>
   <slot />
-</body>
+</Body>

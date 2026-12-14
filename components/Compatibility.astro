@@ -1,9 +1,11 @@
 ---
+import Typography from '@mootant/ui/components/Typography.astro'
+import Container from '@mootant/ui/components/Container.astro'
+import BadgeCard from '@mootant/ui/components/BadgeCard.astro'
+import Button from '@mootant/ui/components/Button.astro'
+import Badge from '@mootant/ui/components/Badge.astro'
+
 import { COMPATIBILITY } from '../data/home'
-import Typography from './Typography.astro'
-import Container from './Container.astro'
-import Button from './Button.astro'
-import Badge from './Badge.astro'
 
 let { extensions, runners, demo } = COMPATIBILITY
 ---
@@ -38,7 +40,7 @@ let { extensions, runners, demo } = COMPATIBILITY
           <ul class="list cards">
             {runners.map(({ title, icon, text }) => (
               <li class="item">
-                <Badge
+                <BadgeCard
                   {title}
                   {icon}
                   {text}
@@ -76,17 +78,19 @@ let { extensions, runners, demo } = COMPATIBILITY
           .split('`')
           .map((part, index) => (index % 2 === 1 ? <code>{part}</code> : part))}
       </Typography>
-      <Button
-        data-track="demo report: opened from home"
-        data-astro-prefetch="false"
-        href="/reports/html/demo"
-        color="secondary"
-        target="_blank"
-        tag="a"
-        full
-      >
-        View Demo
-      </Button>
+      <div class="action">
+        <Button
+          data-track="demo report: opened from home"
+          data-astro-prefetch="false"
+          href="/reports/html/demo"
+          color="secondary"
+          target="_blank"
+          tag="a"
+          full
+        >
+          View Demo
+        </Button>
+      </div>
     </div>
   </Container>
 </section>
@@ -162,5 +166,13 @@ let { extensions, runners, demo } = COMPATIBILITY
     display: flex;
     flex-flow: column nowrap;
     align-items: start;
+  }
+
+  .action {
+    inline-size: 180px;
+
+    @media (width >= 480px) {
+      inline-size: 200px;
+    }
   }
 </style>

@@ -1,10 +1,10 @@
+import wordmark from '@mootant/ui/branding/wordmark.svg?raw'
+import colors from '@mootant/ui/styles/colors.css?raw'
+import logo from '@mootant/ui/branding/logo.svg?raw'
 import { ImageResponse } from 'takumi-js/response'
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 
-import wordmark from '../components/Wordmark.astro?raw'
-import logo from '../components/Logo.astro?raw'
-import colors from '../styles/colors.css?raw'
 import { escapeHtml } from './escape-html'
 
 /**
@@ -36,9 +36,10 @@ export interface OpenGraphCard {
 }
 
 /**
- * Color token in a fill, such as `var(--color-content-primary)`.
+ * Color token in a fill, such as `var(--color-content-primary)`, with an
+ * optional fallback color: `var(--color-content-primary, #16171b)`.
  */
-const TOKEN_PATTERN = /var\((?<token>--[\w-]+)\)/gu
+const TOKEN_PATTERN = /var\((?<token>--[\w-]+)(?:,[^)]*)?\)/gu
 
 /**
  * Layout of the card. Colors come from the tokens of the dark theme, fonts from
@@ -138,10 +139,10 @@ const STYLES = `
 let tokens = colors.replaceAll(/color-scheme:[^;]+;/gu, '')
 
 /**
- * Fonts of the docs. The dev server and the build of the docs run from the root
- * of the repository.
+ * Fonts of the docs from `@mootant/ui`. The dev server and the build of the
+ * docs run from the root of the repository.
  */
-let fonts = path.join(process.cwd(), 'public', 'fonts')
+let fonts = path.join(process.cwd(), 'node_modules', '@mootant', 'ui', 'fonts')
 
 /**
  * Draws the Open Graph image of a docs page, 1200 by 630 pixels, in the dark
@@ -194,19 +195,17 @@ export function renderOpenGraph({
 }
 
 /**
- * Splits the `<svg>` element of a docs component into layers, one for each
- * color token its paths are filled with. Takumi draws an SVG image without the
- * style sheets, so a token in a fill would come out black. In its layer, a path
- * fills with `currentColor`, and the layer takes the token as its color.
+ * Splits an SVG image of `@mootant/ui` into layers, one for each color token
+ * its paths are filled with. Takumi draws an SVG image without the style
+ * sheets, so a token in a fill would come out in its fallback color. In its
+ * layer, a path fills with `currentColor`, and the layer takes the token as its
+ * color.
  *
- * @param component - Source of the Astro component.
+ * @param image - Markup of the SVG image.
  * @returns Markup of the layers, from the bottom one up.
  */
-function getLayers(component: string): string {
-  let svg = component
-    .slice(component.indexOf('<svg'), component.indexOf('</svg>') + 6)
-    .replace(/\s+class:list=\{\[[^\]]*\]\}/u, '')
-    .replace(/\s+\{\.\.\.props\}/u, '')
+function getLayers(image: string): string {
+  let svg = image.slice(image.indexOf('<svg'), image.indexOf('</svg>') + 6)
   let names = new Set(
     Array.from(svg.matchAll(TOKEN_PATTERN), match => match.groups!['token']!),
   )

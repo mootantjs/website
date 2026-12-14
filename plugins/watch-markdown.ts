@@ -3,8 +3,8 @@ import type { AstroIntegration } from 'astro'
 import { readdirSync } from 'node:fs'
 
 /**
- * Reloads the Markdown configuration when its local plugins or embedded icons
- * change. Astro loads these outside the page module graph.
+ * Reloads the Markdown configuration when its local plugins change. Astro loads
+ * these outside the page module graph.
  *
  * @returns Integration that watches Markdown processing and source files.
  */
@@ -21,14 +21,7 @@ export function watchMarkdown(): AstroIntegration {
             addWatchFile(new URL(file, plugins))
           }
         }
-        let icons = new URL('../icons/', import.meta.url)
-        for (let file of readdirSync(icons)) {
-          if (file.endsWith('.svg')) {
-            addWatchFile(new URL(file, icons))
-          }
-        }
         addWatchFile(new URL('../utils/get-changed-range.ts', import.meta.url))
-        addWatchFile(new URL('../utils/shiki-theme.ts', import.meta.url))
       },
     },
     name: 'mootant:watch-markdown',

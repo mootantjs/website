@@ -1,11 +1,12 @@
-import IconGitPullRequest from '../icons/git-pull-request.svg'
+import IconGitPullRequest from '@mootant/ui/icons/git-pull-request.svg'
+import IconFilter from '@mootant/ui/icons/filter.svg'
+import IconShield from '@mootant/ui/icons/shield.svg'
+import IconPuzzle from '@mootant/ui/icons/puzzle.svg'
+import IconHook from '@mootant/ui/icons/hook.svg'
+import IconBolt from '@mootant/ui/icons/bolt.svg'
+
 import { INSTALL_COMMAND, SKILL_COMMAND } from './commands'
-import IconFilter from '../icons/filter.svg'
-import IconShield from '../icons/shield.svg'
-import IconPuzzle from '../icons/puzzle.svg'
 import { RUNNERS } from './requirements'
-import IconHook from '../icons/hook.svg'
-import IconBolt from '../icons/bolt.svg'
 
 /**
  * Text of the first screen of the home page.

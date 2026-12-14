@@ -88,7 +88,7 @@ export default async function markdownNegotiation(
  */
 export let config = {
   header: { accept: '[Tt][Ee][Xx][Tt]/[Mm][Aa][Rr][Kk][Dd][Oo][Ww][Nn]' },
-  excludedPath: ['/_astro/*', '/fonts/*'],
+  excludedPath: ['/_astro/*'],
   method: 'GET',
   path: '/*',
 }

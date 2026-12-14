@@ -14,7 +14,6 @@ export default defineConfig({
     'lingui',
     'llms',
     'mdxjs',
-    'minisearch',
     'mootant',
     'mootantjs',
     'mootantrc',
