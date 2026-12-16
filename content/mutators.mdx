@@ -114,6 +114,8 @@ name above the line, and the reason after a colon:
 emitter.emit('change', value)
 ```
 
+A comment covers a mutant on the line that `list` shows for it.
+
 `list`, `run --json --all` and the HTML report keep ignored mutants with the
 reason, and the score leaves them out.
 
@@ -129,7 +131,8 @@ emitter.emit('change', value)
 
 Other forms of the comment:
 
-- `mootant-ignore-start` and `mootant-ignore-end` cover the lines between them.
+- `mootant-ignore-start` and `mootant-ignore-end` cover the mutants whose
+  changes start between them.
 - `mootant-ignore-file` covers the whole file.
 - Without mutator names, a comment ignores the mutants of every mutator.
 - In a Svelte or Vue template, write an HTML comment:

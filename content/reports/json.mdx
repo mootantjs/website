@@ -161,7 +161,8 @@ A run also has:
 
 The full run report adds `runnerVersion`, the `files` array and the `mutators`
 array. A file has `file`, `parsed` and `mutants`. A mutator has `id`,
-`description` and `mutants`. Their counts include ignored mutants.
+`description`, `url` and `mutants`, where `url` is the address of the page about
+the mutator, or `null` when it has none. Their counts include ignored mutants.
 
 ### Missing values and versions
 

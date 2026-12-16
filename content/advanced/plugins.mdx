@@ -77,6 +77,13 @@ A namespace must be in kebab case. Otherwise Mootant stops with an error:
 Error: Plugin namespace "Dates" is not kebab-case.
 ```
 
+If `mutators`, `extends` or `--preset` names an id whose namespace has no plugin
+in `plugins`, Mootant stops and says so:
+
+```text
+Error: Unknown mutator "dates/date-setter" in mootant.config.ts. No plugin is registered as "dates".
+```
+
 ## Write a plugin
 
 A plugin is an object with these parts, keyed by names in kebab case:
@@ -97,7 +104,7 @@ export default {
   presets: {
     recommended: {
       description: 'Turns on date-setter.',
-      mutators: { 'dates/date-setter': 'on' },
+      mutators: { './date-setter': 'on' },
     },
   },
   skipRules: {
@@ -109,9 +116,11 @@ export default {
 } satisfies Plugin
 ```
 
-A preset names each mutator by its full id, here `dates/date-setter`, so it
-works only under the namespace `dates`. Tell users which namespace to give the
-plugin.
+A preset names the mutators and presets of its own plugin with `./`, here
+`./date-setter`. Mootant adds the namespace that the user gives the plugin, so
+the preset works under any namespace. Ids of Mootant and of other plugins stay
+full: a preset with `extends: ['recommended', './base']` applies `recommended`
+of Mootant, then a preset `base` of its own plugin.
 
 Mootant checks the shape of each plugin when it loads the configuration and
 stops at the first problem:
