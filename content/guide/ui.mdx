@@ -1,0 +1,106 @@
+---
+title: Browser UI
+description:
+  Open the files of a run in the browser and run the whole command, a folder, a
+  file or a single mutant from there, with live progress.
+keywords:
+  - mutation testing
+  - browser ui
+  - html report
+  - survived mutants
+  - test quality
+---
+
+Add `--ui` to `mootant run` to work from the browser. **Mootant shows your files
+and runs only what you pick:** the whole command, a folder, a file or one
+mutant. The page is the [HTML report](/reports/html) with the results of every
+run so far.
+
+## Open the page
+
+```sh
+npx mootant run src --ui
+```
+
+Mootant lists the mutants of the paths, starts a local server and prints its
+address, such as `ui: http://127.0.0.1:52107/`. It opens the address in your
+browser, unless the `CI` environment variable is set. The page opens on the file
+list, and nothing runs yet.
+
+Until the first run, the page has no verdicts. The file list holds every file of
+the paths, as `mootant list` shows them, test files and Astro components too. A
+run leaves those files out, and they leave the list.
+
+`--ui` works with `run` only and not with `--json`. The other options of the
+command, such as `--threshold` or `--preset`, apply to every run. If Mootant
+cannot list the mutants, such as with a broken configuration, it prints the
+error and exits with code 1 without starting the server.
+
+## Run from the page
+
+- **Run in the header** runs the command as you typed it.
+- **Run next to a folder or a file** runs only that path, as
+  `mootant run <path>` does with the other options of the command. `--mutant`
+  does not narrow it. A folder runs only the files the page lists in it: after
+  `mootant run src/a.ts --ui`, Run next to `src/` runs `src/a.ts`. Run next to a
+  file also opens the file.
+- **Re-check in the panel of a mutant** runs that mutant alone, as
+  `mootant run --mutant <id>` does. `--since` does not apply to it.
+
+The terminal prints each run with its report, as without `--ui`.
+
+## While a run goes
+
+Run in the header shows a loader, and so do the buttons of what you started: a
+folder, every folder and file in it. Below the header, a line shows the phase,
+the test runs done, the killed and surviving mutants and the time left, and a
+bar on the top edge of the header fills as the test runs end.
+
+One run goes at a time, so the Run buttons wait while it goes. Stop in the
+header ends the run without a report, and the page keeps the results it had. If
+the test runner does not stop, such as when it hangs in a global setup, the line
+tells you after a few seconds to end Mootant with Ctrl+C.
+
+When a run ends, a notification in the corner tells whether it was done, stopped
+or failed, also for a run that ended while the page was hidden. A failed run
+keeps its notification, with the reason, until you close it.
+
+## Results across runs
+
+The page keeps the results of the session. A run of a folder, a file or a mutant
+replaces the results of what it ran, and the rest stay. Run in the header
+replaces them all, or only the mutants that `--mutant` names in the command. The
+threshold shows once a run has ended with its results.
+
+`--ui` writes no HTML report on its own. With `--html` or
+[`run.html`](/guide/configuration#html), a run writes the report of that run
+alone, not the results the page shows: after Run next to one file, the report
+file holds that file. Re-check writes a report only with `--html`, as a re-check
+in the terminal does.
+
+## End the session
+
+Mootant serves the page until you press Ctrl+C. Between runs, Ctrl+C closes the
+server and Mootant exits. During a run, Mootant stops the run and exits by the
+signal, as it does [without `--ui`](/guide/cli#interrupting-a-run). The page
+then tells that it lost the connection.
+
+The exit code is 1 when any run of the session failed, had errors or fell below
+the threshold.
+
+## Limits
+
+- Restart Mootant after you change the configuration, plugins or dependencies. A
+  session may keep the ones it loaded first.
+- Environment variables that a run sets in the Mootant process, such as from a
+  test runner configuration, stay set for the next run.
+- The results of earlier runs stay as they were when you change the tests. Run
+  the files again to see what the changed tests cover and kill.
+- The server answers on `127.0.0.1` only, on a free port, and a request that
+  starts or stops a run needs a token from the page. Any program or user on your
+  machine can still open the page and start runs.
+- A page follows the server only while it is visible. Browsers keep about six
+  connections to one address, so more visible pages of one session stop
+  updating.
+- The page keeps the theme you pick for its address, and each session gets a new
+  address.

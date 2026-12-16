@@ -43,6 +43,10 @@ export let pages: Section[] = [
         url: '/guide/compatibility',
         title: 'Compatibility',
       },
+      {
+        title: 'Browser UI',
+        url: '/guide/ui',
+      },
     ],
     url: '/guide/introduction',
     title: 'Guide',
