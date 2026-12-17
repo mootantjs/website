@@ -73,6 +73,10 @@ export let pages: Section[] = [
         url: '/reports/agent',
       },
       {
+        title: 'GitHub report',
+        url: '/reports/github',
+      },
+      {
         url: '/reports/diagnostics',
         title: 'Diagnostics',
       },

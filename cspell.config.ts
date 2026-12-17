@@ -22,6 +22,7 @@ export default defineConfig({
     'preorder',
     'qoder',
     'qwen',
+    'sarif',
     'scroller',
     'shiki',
     'shikijs',

@@ -12,6 +12,7 @@ import {
 import { REPORT_PREVIEW, PRESET_STATS } from '../data/guide'
 import { SKILL_REPORT, AGENTS } from '../data/agent-skill'
 import { BRAND_TYPEFACES } from '../data/brand-typefaces'
+import { GITHUB_COMMENT } from '../data/github-comment'
 import { RUNNERS, NODE_JS } from '../data/requirements'
 import { getChangedRange } from './get-changed-range'
 import { getProbeResult } from './get-probe-result'
@@ -72,6 +73,20 @@ export let mdxRenderers: Record<string, MdxRenderer | undefined> = {
       ...mutants.map(
         ({ summary, change, line }) =>
           `- ${change} on line ${line}: ${summary}`,
+      ),
+    ].join('\n\n')
+  },
+  GithubComment: () => {
+    let { command, mutants, author, counts, title } = GITHUB_COMMENT
+    return [
+      `Comment of ${author} with the job summary: **${title}**, ${toInlineCode(command)}.`,
+      toTable(
+        counts.map(({ label }) => label),
+        [counts.map(({ value }) => value)],
+      ),
+      ...mutants.map(
+        ({ description, location, change, before, after, notes }) =>
+          `${toInlineCode(location)} ${description} · ${toInlineCode(change)}:\n\n${toCodeBlock([`- ${before}`, `+ ${after}`, '', ...notes].join('\n'), 'diff')}`,
       ),
     ].join('\n\n')
   },

@@ -1,0 +1,162 @@
+---
+title: GitHub report
+description:
+  Mark the mutants to act on in the changed lines of a pull request, list them
+  in the job summary or a comment, and upload them to code scanning.
+keywords:
+  - mutation testing
+  - github actions
+  - pull request
+  - code scanning
+  - sarif
+---
+
+import GithubComment from '../../components/GithubComment.astro'
+
+**On GitHub Actions, `--format github` marks the mutants to act on in the
+changed lines of a pull request and lists them in the job summary.** It also
+prints the terminal report and exits with the same code. `--sarif` writes the
+same mutants for code scanning.
+
+<GithubComment />
+
+## Run in a pull request
+
+```yaml
+name: Mutation testing
+
+on: pull_request
+
+jobs:
+  mootant:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: >-
+          npx mootant run src --since "origin/$GITHUB_BASE_REF" --threshold 80
+          --format github
+```
+
+`fetch-depth: 0` fetches the history that `--since` needs to find the merge
+base. After the terminal report, the run prints commands that GitHub turns into
+annotations on the changed lines:
+
+- A warning for each surviving or uncovered mutant, with the diff, the test file
+  to extend and the command to re-check it.
+- An error for each mutant that ends with `Error`, with its reason, for each
+  error among the [diagnostics](/reports/diagnostics) and for a score below the
+  threshold.
+- A notice that counts the rest: GitHub shows 10 warnings and 10 errors of a
+  step. The log of the step has them all.
+
+The job summary of the step gets the score, the counts and up to 50 mutants to
+act on, as shown above. A run that fails before its report prints its error as
+an annotation too.
+
+## Post a comment
+
+To show the summary in the pull request itself, write it to a file and post it
+with `gh`. The comment starts with a hidden mark, so later runs edit this
+comment and not one that another workflow posted under the same bot:
+
+```yaml
+jobs:
+  mootant:
+    runs-on: ubuntu-latest
+    concurrency:
+      group: mootant-${{ github.event.pull_request.number }}
+      cancel-in-progress: true
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      # Checkout, Node.js and npm ci as above
+      - run: >-
+          GITHUB_STEP_SUMMARY="$RUNNER_TEMP/mootant.md" npx mootant run src
+          --since "origin/$GITHUB_BASE_REF" --threshold 80 --format github
+      - if: ${{ !cancelled() }}
+        shell: bash
+        working-directory: ${{ runner.temp }}
+        run: |
+          [ -s mootant.md ] || echo "Mootant ended without a report:" \
+            "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" > mootant.md
+          { echo '<!-- mootant -->'; cat mootant.md; } > comment.md
+          comments="repos/$GITHUB_REPOSITORY/issues/$PR/comments"
+          id=$(gh api "$comments" --paginate \
+            --jq '.[] | select(.user.login == "github-actions[bot]")
+              | select(.body | startswith("<!-- mootant -->")) | .id' | tail -n 1)
+          if [ -n "$id" ]; then
+            gh api --method PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" \
+              -F body=@comment.md --silent
+          else
+            gh api "$comments" -F body=@comment.md --silent
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+```
+
+`RUNNER_TEMP` starts empty in every job, so the comment holds the summary of
+this run only, or a link to the run when it ended without a report. Set
+`GITHUB_STEP_SUMMARY` in the command itself: GitHub overrides the `env` of a
+step with its own value. The summary stays within the size limit of a comment.
+
+## Upload to code scanning
+
+Add `--sarif` to write the mutants to act on as a SARIF file, and upload it to
+see them as code scanning alerts:
+
+```yaml
+on:
+  push:
+    branches: [main]
+
+jobs:
+  mootant:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
+    steps:
+      # Checkout, Node.js and npm ci as above
+      - run: npx mootant run src --sarif "$RUNNER_TEMP/mootant.sarif"
+      - if: ${{ !cancelled() }}
+        uses: github/codeql-action/upload-sarif@v4
+        with:
+          sarif_file: ${{ runner.temp }}/mootant.sarif
+          category: mootant
+```
+
+- Upload the file of a run without `--since`: code scanning takes a mutant
+  missing from an upload as fixed.
+- Each mutant is an alert. Between uploads, GitHub matches the alerts of one
+  mutator on one line by their order, so when one of those mutants goes, the
+  next can take over its alert and its dismissal.
+- The file holds at most 5,000 alerts, as many as GitHub shows.
+- Private repositories need GitHub Code Security.
+
+## Pull requests from forks
+
+GitHub gives the workflow of a pull request from a fork a read-only token, so
+the comment fails. Save `mootant.md` and the number of the pull request as an
+artifact, and post the comment from a separate workflow on
+[`workflow_run`](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#workflow_run),
+which gets the permissions of your repository, as in the
+[example of GitHub Security Lab](https://securitylab.github.com/resources/github-actions-preventing-pwn-requests/).
+Unlike that example, save and post on a failed run too: a score below the
+threshold fails it. The artifact comes from the code of the fork, so treat it as
+text: post the summary as the body of the comment, and only after checking that
+the number is a number whose pull request has the head commit of the run,
+`github.event.workflow_run.head_sha`. A fork could write the number of another
+pull request.
+
+The upload to code scanning needs no such workflow: GitHub takes results from
+the workflow of a pull request despite its read-only token. From `workflow_run`,
+the alerts would go to the default branch.

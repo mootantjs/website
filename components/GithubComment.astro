@@ -1,0 +1,213 @@
+---
+import IconGithub from '@mootant/design/icons/github.svg'
+
+import { GITHUB_COMMENT } from '../data/github-comment'
+
+let { command, mutants, author, counts, title } = GITHUB_COMMENT
+---
+
+<figure
+  aria-label="Job summary posted as a pull request comment"
+  class="comment"
+>
+  <div
+    aria-hidden="true"
+    class="avatar"
+  >
+    <IconGithub class="icon" />
+  </div>
+  <div class="box">
+    <p class="header">
+      <strong class="author">{author}</strong>
+      <span class="bot">bot</span>
+      commented
+    </p>
+    <div class="body">
+      <p class="title">{title}</p>
+      <p>
+        <code>{command}</code>
+      </p>
+      <div class="counts">
+        <table>
+          <thead>
+            <tr>
+              {counts.map(({ label }) => (
+                <th>{label}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              {counts.map(({ value }) => (
+                <td>{value}</td>
+              ))}
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      {mutants.map(
+        ({ description, location, change, before, after, notes }, index) => (
+          <details open={index === 0}>
+            <summary>
+              <code>{location}</code> {description} · <code>{change}</code>
+            </summary>
+            <pre class="code"><code>{[`- ${before}`, `+ ${after}`, '', ...notes].map((line, row) => <span class:list={['line', { removed: row === 0, added: row === 1 }]}>{line}</span>)}</code></pre>
+          </details>
+        ),
+      )}
+    </div>
+  </div>
+</figure>
+
+<style>
+  .comment {
+    display: grid;
+    grid-template-columns: [box] minmax(0, 1fr);
+    gap: var(--space-s);
+    margin: var(--space-l) 0;
+    container-type: inline-size;
+
+    @media (width >= 640px) {
+      grid-template-columns: [avatar] auto [box] minmax(0, 1fr);
+    }
+  }
+
+  .avatar {
+    display: none;
+    place-items: center;
+    inline-size: 40px;
+    block-size: 40px;
+    color: var(--color-content-primary);
+    background: var(--color-code-background);
+    border: 1px solid var(--color-border-primary);
+    border-radius: var(--border-radius-m);
+
+    @media (width >= 640px) {
+      display: grid;
+    }
+  }
+
+  .icon {
+    inline-size: 32px;
+    block-size: 32px;
+  }
+
+  .box {
+    overflow: clip;
+    background: var(--color-code-background);
+    border: 1px solid var(--color-border-primary);
+    border-radius: var(--border-radius-m);
+  }
+
+  .header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs);
+    align-items: center;
+    padding: var(--space-xs) var(--space-m);
+    margin: 0;
+    font: var(--font-xs);
+    background: var(--color-background-primary);
+    border-block-end: 1px solid var(--color-border-primary);
+  }
+
+  .author {
+    color: var(--color-content-primary);
+  }
+
+  .bot {
+    padding: 0 var(--space-xs);
+    font: var(--font-2xs);
+    border: 1px solid var(--color-border-secondary);
+    border-radius: 2em;
+  }
+
+  .body {
+    padding: var(--space-m);
+
+    & > p {
+      margin-block: 0 var(--space-s);
+    }
+
+    & .title {
+      font: 600 var(--font-size-l) / 1.2 var(--font-family-title);
+      color: var(--color-content-primary);
+    }
+  }
+
+  .counts {
+    margin-block: 0 var(--space-s);
+    overflow: auto;
+
+    & table {
+      inline-size: auto;
+      margin: 0;
+    }
+
+    & :is(th, td) {
+      text-align: end;
+      white-space: nowrap;
+    }
+  }
+
+  .code {
+    display: grid;
+    padding: var(--space-xs) 0;
+    margin: var(--space-2xs) 0 var(--space-s);
+    overflow: auto;
+    font: normal var(--font-size-code) / 1.5 var(--font-family-code);
+    font-variant-ligatures: none;
+    color: var(--color-code-foreground);
+    background: var(--color-background-primary);
+    border: 1px solid var(--color-border-primary);
+    border-radius: var(--border-radius-m);
+
+    & code {
+      display: grid;
+      padding: 0;
+      font: inherit;
+      color: inherit;
+      background: none;
+    }
+  }
+
+  .line {
+    padding-inline: var(--space-s);
+    white-space: pre;
+
+    &:empty::before {
+      content: ' ';
+    }
+  }
+
+  .removed {
+    background: var(--color-code-line-removed);
+  }
+
+  .added {
+    background: var(--color-code-line-added);
+  }
+
+  .comment details {
+    padding: 0;
+    margin: 0;
+    background: none;
+    border: none;
+  }
+
+  .comment summary {
+    padding-block: var(--space-2xs);
+    padding-inline: calc(1.25em + var(--space-xs)) 0;
+    margin: 0;
+    font: var(--font-s);
+
+    & code {
+      white-space: nowrap;
+    }
+
+    &::before {
+      inset-block-start: calc(var(--space-2xs) + (1lh - 1.25em) / 2);
+      inset-inline-start: 0;
+    }
+  }
+</style>
