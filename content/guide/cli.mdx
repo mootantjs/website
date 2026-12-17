@@ -30,32 +30,32 @@ Mootant first checks that the selected test files pass without mutations. It
 selects tests for all source files it can mutate in the supplied paths, even
 when `--mutant` or `--since` narrows the mutants to run.
 
-The report groups surviving mutants, uncovered mutants and errors into separate
-sections, each grouped by file. Each finding shows the source lines before and
-after the change and a short id. Errors include their reason; other findings may
-suggest a test file to extend.
+The text report, the default, groups surviving mutants, uncovered mutants and
+errors into separate sections, each grouped by file. Each finding shows the
+source lines before and after the change and a short id. Errors include their
+reason; other findings may suggest a test file to extend.
 
 In a terminal, the report also lists the five files with the lowest scores below
-100%. Piped output and JSON leave this list out. Test output is hidden unless
-you use `--verbose` or the tests fail without mutants. Snapshots are never
-written.
+100%. Piped output and the other formats leave this list out. Test output is
+hidden unless you use `--verbose` or the tests fail without mutants. Snapshots
+are never written.
 
 ### Run options
 
-| Option                | What it does                                                                                                                                                                                                                   |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `--threshold <score>` | Sets the lowest mutation score, from 0 to 100, that passes. No threshold by default.                                                                                                                                           |
-| `--concurrency <n>`   | Limits how many test files run at once. Defaults to Vitest's or Jest's `maxWorkers`, or CPU cores minus one for Mocha and Node Test.                                                                                           |
-| `--mutant <id>`       | Runs only this mutant. Accepts a full id or a unique prefix of at least four characters. Repeat the option for more mutants.                                                                                                   |
-| `--no-cache`          | Runs every selected mutant again instead of reusing earlier verdicts, and saves no new ones. `--cache` enables caching.                                                                                                        |
-| `--incremental`       | Checks the statement containing each mutant and its dependencies in the same file instead of the whole file when reusing verdicts. A verdict may be stale. Requires caching; `--no-incremental` disables it.                   |
-| `--no-typecheck`      | Keeps survivors that do not [type-check](/guide/configuration#typecheck) as `Survived`. `--typecheck` enables the check.                                                                                                       |
-| `--fast`              | Tries many mutants in one test run. A kill may be false, and concurrent tests run one at a time. Applies to Vitest; it changes nothing with Jest, Mocha and Node Test. `--no-fast` disables it.                                |
-| `--parallel-units`    | Runs a test file for several mutants at once. A verdict may be false if the tests use a fixed file, port or database. Applies to Vitest, Mocha and Node Test; it changes nothing with Jest. `--no-parallel-units` disables it. |
-| `--html`              | Writes an [HTML report](/reports/html) to `.mootant/report.html` in the project root, or to the path set by `run.html`. `--no-html` skips it for this run.                                                                     |
-| `--ui`                | Opens the files in the browser and runs from there what you pick: the command, a folder, a file or a mutant, with live progress. Mootant keeps serving the page until Ctrl+C. Not with `--json`. See [browser UI](/guide/ui).  |
-| `--verbose`           | Shows test output, the covering test of each survivor and the runs of the test runner. With `--json`, prints the full report with offsets, original and replacement texts, covering tests and timings.                         |
-| `--all`               | Lists every mutant, including killed, timed-out and ignored mutants and compile errors. Requires `--json`.                                                                                                                     |
+| Option                | What it does                                                                                                                                                                                                                                      |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--threshold <score>` | Sets the lowest mutation score, from 0 to 100, that passes. No threshold by default.                                                                                                                                                              |
+| `--concurrency <n>`   | Limits how many test files run at once. Defaults to Vitest's or Jest's `maxWorkers`, or CPU cores minus one for Mocha and Node Test.                                                                                                              |
+| `--mutant <id>`       | Runs only this mutant. Accepts a full id or a unique prefix of at least four characters. Repeat the option for more mutants.                                                                                                                      |
+| `--no-cache`          | Runs every selected mutant again instead of reusing earlier verdicts, and saves no new ones. `--cache` enables caching.                                                                                                                           |
+| `--incremental`       | Checks the statement containing each mutant and its dependencies in the same file instead of the whole file when reusing verdicts. A verdict may be stale. Requires caching; `--no-incremental` disables it.                                      |
+| `--no-typecheck`      | Keeps survivors that do not [type-check](/guide/configuration#typecheck) as `Survived`. `--typecheck` enables the check.                                                                                                                          |
+| `--fast`              | Tries many mutants in one test run. A kill may be false, and concurrent tests run one at a time. Applies to Vitest; it changes nothing with Jest, Mocha and Node Test. `--no-fast` disables it.                                                   |
+| `--parallel-units`    | Runs a test file for several mutants at once. A verdict may be false if the tests use a fixed file, port or database. Applies to Vitest, Mocha and Node Test; it changes nothing with Jest. `--no-parallel-units` disables it.                    |
+| `--html`              | Writes an [HTML report](/reports/html) to `.mootant/report.html` in the project root, or to the path set by `run.html`. `--no-html` skips it for this run.                                                                                        |
+| `--ui`                | Opens the files in the browser and runs from there what you pick: the command, a folder, a file or a mutant, with live progress. Mootant keeps serving the page until Ctrl+C. Not with `--json` or `--format agent`. See [browser UI](/guide/ui). |
+| `--verbose`           | Shows test output and, in the text report, the covering test of each survivor and the runs of the test runner. With `--json`, prints the full report with offsets, original and replacement texts, covering tests and timings.                    |
+| `--all`               | Lists every mutant, including killed, timed-out and ignored mutants and compile errors. Requires `--json` or `--format agent`.                                                                                                                    |
 
 The [run settings](/guide/configuration#run-settings) describe caching,
 incremental runs, fast mode, parallel units and timeouts in detail. A re-check
@@ -126,7 +126,8 @@ These options work with both `run` and `list`:
 | `--config <path>` | Uses this configuration file instead of the one Mootant finds. See [configuration file](/guide/configuration#configuration-file).                                            |
 | `--preset <name>` | Selects `recommended`, `strict` or a [plugin](/advanced/plugins) preset, replacing the configuration's presets. `recommended` is the default; `strict` adds noisier mutants. |
 | `--since <ref>`   | Selects mutants on lines changed since the merge base of `<ref>` and `HEAD`, including uncommitted changes and untracked files.                                              |
-| `--json`          | Prints the report as JSON for scripts and agents. See [JSON output](#json-output).                                                                                           |
+| `--format <name>` | Prints the report as `text`, the default, `json` or `agent`. See [report formats](#report-formats).                                                                          |
+| `--json`          | Same as `--format json`.                                                                                                                                                     |
 | `--no-color`      | Disables colors. `NO_COLOR=1` does the same; `--color` turns colors on unless `NO_COLOR` is set.                                                                             |
 | `-h`, `--help`    | Prints the command line help.                                                                                                                                                |
 | `-v`, `--version` | Prints the version.                                                                                                                                                          |
@@ -144,14 +145,23 @@ place of a [skipped change](/mutators#skipped-changes) on a changed line.
 The comparison ref must exist in the local Git repository. In CI, fetch the base
 branch and enough history to find its merge base with `HEAD`.
 
-## JSON output
+## Report formats
+
+`--format` picks the report that `run` and `list` print:
+
+| Format  | Report                                                                  |
+| ------- | ----------------------------------------------------------------------- |
+| `text`  | The [terminal report](/reports#terminal-report) for people, the default |
+| `json`  | The [JSON report](/reports/json) for scripts and CI checks              |
+| `agent` | The [agent report](/reports/agent): compact lines for AI agents         |
 
 ```sh
-npx mootant run src --json
+npx mootant run src --format agent
 ```
 
-The default JSON report lists surviving mutants, uncovered mutants and errors.
-Add `--all` to include every mutant, and `--verbose` for the full details:
+The JSON and agent reports of `run` list surviving mutants, uncovered mutants
+and errors. Add `--all` to include every mutant. With JSON, `--verbose` gives
+the full details:
 
 ```sh
 npx mootant run src --json --verbose --all
@@ -161,7 +171,7 @@ npx mootant run src --json --verbose --all
 to include the changes Mootant left out.
 
 Progress goes to stderr. A run that stops early, such as on failing tests,
-prints its error to stderr and no JSON.
+prints its error to stderr and no report.
 
 See the [JSON report](/reports/json) for examples, fields, statuses and the
 schema version.

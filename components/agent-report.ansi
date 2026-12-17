@@ -1,0 +1,16 @@
+mootant run · vitest 5.1.2 · preset recommended · mode isolated · score 88.24% (covered 88.24%) · Killed 15 Timeout 0 Survived 2 NoCoverage 0 Error 0 · Ignored 0 CompileError 0 · passed true
+recheck: mootant run src/discount.ts src/tax.ts --format agent --all --mutant <id>
+legend: @ declaration around the rows below; <line>|<source>; id line:col mutator status [tests=N]  original → replacement [· reason] (∅ empty, ⏎ line break, ␣ leading or trailing space); ! message; extend = test files to add a test to, for Survived and NoCoverage rows; near = covering test to start from, for Survived rows; each holds for those rows below in the file until replaced
+
+src/discount.ts
+@ getDiscount
+2|  if (total >= 100 || isMember) {
+  q31p780qv6yk 2:7 comparison-operator Survived tests=6  total >= 100 → total > 100
+    extend: test/discount.test.ts, test/cart.test.ts
+    near: test/discount.test.ts:6 "getDiscount > gives members 10% off"
+
+src/tax.ts
+@ RATES
+3|  FR: 0.2,
+  mq1nex08dhsm 3:7 number-literal Survived tests=0  0.2 → 1.2
+    extend: test/tax.test.ts, test/cart.test.ts

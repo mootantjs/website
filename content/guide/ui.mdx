@@ -31,10 +31,11 @@ Until the first run, the page has no verdicts. The file list holds every file of
 the paths, as `mootant list` shows them, test files and Astro components too. A
 run leaves those files out, and they leave the list.
 
-`--ui` works with `run` only and not with `--json`. The other options of the
-command, such as `--threshold` or `--preset`, apply to every run. If Mootant
-cannot list the mutants, such as with a broken configuration, it prints the
-error and exits with code 1 without starting the server.
+`--ui` works with `run` only, and not with `--json` or `--format agent`. The
+other options of the command, such as `--threshold` or `--preset`, apply to
+every run. If Mootant cannot list the mutants, such as with a broken
+configuration, it prints the error and exits with code 1 without starting the
+server.
 
 ## Run from the page
 

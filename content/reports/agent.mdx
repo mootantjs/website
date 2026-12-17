@@ -1,0 +1,72 @@
+---
+title: Agent report
+description:
+  Give an AI agent the results of a run as compact lines of text, with the
+  changes, the covering tests and the test files to extend.
+keywords:
+  - mutation testing
+  - ai agents
+  - agent report
+  - llm
+  - automation
+---
+
+import agentReport from '../../components/agent-report.ansi?raw'
+import Terminal from '../../components/Terminal.astro'
+
+**The agent report gives AI agents the results of a run in fewer tokens than
+JSON.** It lists the same mutants as the [JSON report](/reports/json), one line
+each, under the source line that each one changes.
+
+## Print the report
+
+```sh
+npx mootant run src --format agent
+```
+
+As with `--json`, stdout gets only the report, and the problems found along the
+way are inside it. Progress and test output go to stderr. The exit code is the
+same as with the other reports.
+
+By default, the report lists surviving mutants, uncovered mutants and errors.
+Add `--all` to list every mutant: a killed or timed-out one takes one line,
+without a source line, with the test file that killed it when known.
+
+The [agent skill](/agent-skill) reads this report. The format may change between
+versions, so scripts should read the JSON report instead.
+
+## Read the report
+
+In the sample shop, `npx mootant run src/discount.ts src/tax.ts --format agent`
+prints:
+
+<Terminal
+  output={agentReport}
+  columns={86}
+/>
+
+- The first line has the runner, the mode, the score, the counts by status and
+  whether the run passed.
+- `recheck` is the command to run one mutant again, with its id in place of
+  `<id>`. With Mootant installed in the project, run it through the package
+  manager, as in `npx mootant run`. `legend` names the parts of the lines below.
+- Problems found along the way, such as a file that does not parse, come next as
+  `error:` and `warning:` lines.
+- Each file starts after an empty line. `@` names the declaration around the
+  mutants below, and `<line>|<source>` their source line.
+- A mutant has its id, the line and column of the change, the mutator, the
+  status and, for a survivor, the number of covering tests. The change follows
+  with its whitespace as in the source: `∅` stands for no text, `⏎` for a line
+  break, `␣` for a space at either end and `…` for a cut.
+- Under a survivor, `extend` lists test files to add a test to, best first, and
+  `near` names a covering test to start from. Until replaced, `extend` holds for
+  the surviving and uncovered mutants below in the file, and `near` for the
+  surviving ones; `none` means those have none. An error has its message after
+  `!`.
+
+## List mutants
+
+`npx mootant list src --format agent` prints every mutant of the paths without
+running tests. An ignored mutant ends with the reason its ignore comment gives.
+With `--skipped`, the report ends with the changes Mootant left out, after a
+`skipped` line that names their parts.

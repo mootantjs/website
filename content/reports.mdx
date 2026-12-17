@@ -1,8 +1,8 @@
 ---
 title: Reports
 description:
-  Read the report of a run in the terminal, as an HTML page or as JSON, and see
-  what its statuses and score mean.
+  Read the report of a run in the terminal, as an HTML page, as JSON or as
+  compact lines for AI agents, and see what its statuses and score mean.
 keywords:
   - mutation testing
   - mutation report
@@ -15,15 +15,17 @@ import terminalReport from '../components/terminal-report.ansi?raw'
 import IconAlert from '@mootant/design/icons/alert-triangle.svg'
 import Terminal from '../components/Terminal.astro'
 import Cards from '@mootant/design/components/Cards.astro'
+import IconSparkles from '@mootant/design/icons/sparkles.svg'
 import IconBraces from '@mootant/design/icons/braces.svg'
 import Card from '../components/Card.astro'
 import IconCode from '@mootant/design/icons/code.svg'
 
 After testing the mutants, **Mootant prints a report in the terminal. Add
-`--html` to save an HTML page or `--json` to print JSON.** All three give the
-same verdicts and score. If tests fail without mutants, Mootant stops without a
-report. See [JSON report](/reports/json#save-the-report) for other early
-failures and exit codes.
+`--html` to save an HTML page, `--json` to print JSON or `--format agent` to
+print compact lines for AI agents.** All four give the same verdicts and score.
+If tests fail without mutants, Mootant stops without a report. See
+[JSON report](/reports/json#save-the-report) for other early failures and exit
+codes.
 
 <Cards>
   <Card
@@ -40,6 +42,14 @@ failures and exit codes.
     title="JSON report"
   >
     The results for scripts, agents and CI checks, with every field explained.
+  </Card>
+  <Card
+    href="/reports/agent"
+    icon={IconSparkles}
+    title="Agent report"
+  >
+    The mutants to act on as lines of text for AI agents, in fewer tokens than
+    JSON.
   </Card>
   <Card
     href="/reports/diagnostics"

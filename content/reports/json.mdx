@@ -23,6 +23,9 @@ Redirect the output of `--json` to a file:
 npx mootant run src --json > mutation.json
 ```
 
+`--json` is short for `--format json`. AI agents can read the same mutants in
+fewer tokens in the [agent report](/reports/agent).
+
 Mootant writes one JSON object to stdout when the run finishes. Progress and
 test output go to stderr, so they do not enter the file. The examples below are
 formatted for reading; the command writes JSON on one line.
@@ -203,10 +206,11 @@ test reached the mutant. Read `diagnostics` too: an uncovered file may have been
 imported through a built copy rather than through the test runner's transform.
 
 `recheck` keeps the source paths and the `--config`, `--preset`, `--fast`,
-`--parallel-units`, `--incremental`, `--typecheck` and `--no-typecheck` options
-as given. It leaves out `--since`, since the mutant's id already selects it, and
-the changed lines may differ after a commit or rebase. Run the command from the
-same working directory as the original run.
+`--parallel-units`, `--incremental` and `--typecheck` options and their `--no-`
+forms as given. It leaves out `--since`, since the mutant's id already selects
+it, and the changed lines may differ after a commit or rebase. Run the command
+from the same working directory as the original run. With Mootant installed in
+the project, run it through the package manager, as in `npx mootant run`.
 
 Long `before` and `after` lines are cut around the change. The compact report
 marks the missing text with `…`. The full report gives `cutStart` and `cutEnd`,
