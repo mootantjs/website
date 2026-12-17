@@ -70,13 +70,13 @@ Set `NODE_DISABLE_COMPILE_CACHE=1` to turn the cache off. If you set
 
 ## Source files
 
-| Source     | Extensions                    | Support                                                                        |
-| ---------- | ----------------------------- | ------------------------------------------------------------------------------ |
-| JavaScript | `.js`, `.jsx`, `.mjs`, `.cjs` | List and run mutants.                                                          |
-| TypeScript | `.ts`, `.tsx`, `.mts`, `.cts` | List and run mutants. Types are not mutated.                                   |
-| Vue        | `.vue`                        | Script blocks and template expressions; see [Vue and Svelte](#vue-and-svelte). |
-| Svelte     | `.svelte`                     | Script blocks and template expressions; see [Vue and Svelte](#vue-and-svelte). |
-| Astro      | `.astro`                      | List mutants in frontmatter and script blocks; see [Astro](#astro).            |
+| Source     | Extensions                    | Support                                                                                                    |
+| ---------- | ----------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| JavaScript | `.js`, `.jsx`, `.mjs`, `.cjs` | List and run mutants.                                                                                      |
+| TypeScript | `.ts`, `.tsx`, `.mts`, `.cts` | List and run mutants. Types are not mutated. Survivors are [type-checked](/guide/configuration#typecheck). |
+| Vue        | `.vue`                        | Script blocks and template expressions; see [Vue and Svelte](#vue-and-svelte).                             |
+| Svelte     | `.svelte`                     | Script blocks and template expressions; see [Vue and Svelte](#vue-and-svelte).                             |
+| Astro      | `.astro`                      | List mutants in frontmatter and script blocks; see [Astro](#astro).                                        |
 
 ## Vitest
 
@@ -178,7 +178,9 @@ If workers use too much memory, lower `--concurrency` to run fewer at once.
 - Mutants in code run by a custom test environment get an `Error` verdict.
 
 Mootant disables ts-jest's type checking. Type errors in test files do not fail
-the run, and mutants that only break types survive.
+the run, and mutants that only break types survive the tests; the
+[type check](/guide/configuration#typecheck) of survivors can then mark them
+`CompileError`.
 
 ### Cache invalidation
 
@@ -285,8 +287,10 @@ outside the body.
 TypeScript and other compiled code can run through Node.js type stripping, tsx,
 ts-node or @babel/register.
 
-- Under ts-node with its type check, a mutant that only breaks types survives,
-  where the project's own run fails to compile.
+- Under ts-node with its type check, a mutant that only breaks types survives
+  the tests, where the project's own run fails to compile; the
+  [type check](/guide/configuration#typecheck) of survivors can then mark it
+  `CompileError`.
 - When a mutated TypeScript file loads through `require()`, lines in its
   messages and stack traces are one off.
 - On Node.js 22.15 to 22.22.2 and 24.0 to 24.11.0, tsx other than `tsx/cjs` and

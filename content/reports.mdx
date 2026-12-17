@@ -74,14 +74,15 @@ each survivor and the runs of the test runner.
 
 Each mutant ends with one status:
 
-| Status       | Meaning                                                       | Score                   |
-| ------------ | ------------------------------------------------------------- | ----------------------- |
-| `Killed`     | A test, hook or other checked failure detected the mutant     | Detected                |
-| `Timeout`    | The mutant exceeded a time or hit limit, confirmed by a retry | Detected                |
-| `Survived`   | Tests reached the mutant and still passed                     | Undetected              |
-| `NoCoverage` | No test reached the mutant                                    | Undetected              |
-| `Ignored`    | An ignore comment excluded the mutant                         | Excluded                |
-| `Error`      | Mootant could not determine whether the mutant was detected   | Excluded; fails the run |
+| Status         | Meaning                                                                                           | Score                   |
+| -------------- | ------------------------------------------------------------------------------------------------- | ----------------------- |
+| `Killed`       | A test, hook or other checked failure detected the mutant                                         | Detected                |
+| `Timeout`      | The mutant exceeded a time or hit limit, confirmed by a retry                                     | Detected                |
+| `Survived`     | Tests reached the mutant and still passed                                                         | Undetected              |
+| `NoCoverage`   | No test reached the mutant                                                                        | Undetected              |
+| `Ignored`      | An ignore comment excluded the mutant                                                             | Excluded                |
+| `CompileError` | Tests reached the mutant and passed, but it does not [type-check](/guide/configuration#typecheck) | Excluded                |
+| `Error`        | Mootant could not determine whether the mutant was detected                                       | Excluded; fails the run |
 
 A few verdicts can be wrong, such as the `Timeout` of a mutant that only slows
 the tests down. [Advanced](/advanced#where-verdicts-can-be-wrong) lists when.

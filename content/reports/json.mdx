@@ -39,12 +39,12 @@ report's `summary.passed` is `true`.
 
 ## Choose the detail
 
-| Command options              | Mutants included                                          | Detail                                                                                                                                     |
-| ---------------------------- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| `run --json`                 | `Survived`, `NoCoverage` and `Error`                      | Compact: changes, test suggestions and re-check commands                                                                                   |
-| `run --json --all`           | Every mutant, including `Killed`, `Timeout` and `Ignored` | Compact; killed and timed-out mutants have only their identity, position, status, `killedIn` when known and a batch `path` when applicable |
-| `run --json --verbose`       | `Survived`, `NoCoverage` and `Error`                      | Full: source ranges, covering tests, cache and timing details                                                                              |
-| `run --json --verbose --all` | Every mutant                                              | Full                                                                                                                                       |
+| Command options              | Mutants included                                                          | Detail                                                                                                                                     |
+| ---------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `run --json`                 | `Survived`, `NoCoverage` and `Error`                                      | Compact: changes, test suggestions and re-check commands                                                                                   |
+| `run --json --all`           | Every mutant, including `Killed`, `Timeout`, `Ignored` and `CompileError` | Compact; killed and timed-out mutants have only their identity, position, status, `killedIn` when known and a batch `path` when applicable |
+| `run --json --verbose`       | `Survived`, `NoCoverage` and `Error`                                      | Full: source ranges, covering tests, cache and timing details                                                                              |
+| `run --json --verbose --all` | Every mutant                                                              | Full                                                                                                                                       |
 
 `--all` changes which mutants appear. `--verbose` changes their detail. Neither
 changes the counts or score in `summary`, which describe every mutant selected
@@ -85,8 +85,9 @@ the ones that reached it. Timings vary between runs.
     "threshold": 80,
     "score": 0,
     "totalErrorMutants": 0,
+    "totalCompileError": 0,
     "duration": {
-      "total": 1143
+      "total": 561
     },
     "totalNoCoverage": 0,
     "totalSurvived": 1,
@@ -100,7 +101,7 @@ the ones that reached it. Timings vary between runs.
     "totalFiles": 1,
     "passed": false
   },
-  "schemaVersion": 4,
+  "schemaVersion": 5,
   "diagnostics": [],
   "command": "run",
   "listed": "actionable",
@@ -142,7 +143,7 @@ Both `run` and `list` use these fields, in either format:
 
 | Field           | Meaning                                                                                               |
 | --------------- | ----------------------------------------------------------------------------------------------------- |
-| `schemaVersion` | Version of the report format, currently `4`                                                           |
+| `schemaVersion` | Version of the report format, currently `5`                                                           |
 | `command`       | `"run"`, or `"list"` for [listing mutants](#list-without-running-tests)                               |
 | `preset`        | The `--preset` id, or the ids in [`extends`](/guide/configuration#presets), comma-separated           |
 | `diagnostics`   | Problems found while listing or running mutants                                                       |
@@ -185,16 +186,16 @@ Each mutant has a full `id`, its `mutator`, `file`, `line`, `column` and
 
 For mutants to act on, the compact report also gives:
 
-| Field             | Meaning                                                                    |
-| ----------------- | -------------------------------------------------------------------------- |
-| `before`, `after` | Arrays of source lines before and after the change                         |
-| `scope`           | Dotted names of the surrounding declarations, when there are any           |
-| `focus`           | The part that changes, with its position and texts, when available         |
-| `tests`           | Number of tests that reached the mutant                                    |
-| `testFiles`       | Suggested test files to extend, mapped to their numbers of covering tests  |
-| `test`            | One covering test to start from: `file`, full `name` and `line` when known |
-| `recheck`         | Command to run this mutant again                                           |
-| `message`         | First line of the reason of an `Error`, when available                     |
+| Field             | Meaning                                                                                             |
+| ----------------- | --------------------------------------------------------------------------------------------------- |
+| `before`, `after` | Arrays of source lines before and after the change                                                  |
+| `scope`           | Dotted names of the surrounding declarations, when there are any                                    |
+| `focus`           | The part that changes, with its position and texts, when available                                  |
+| `tests`           | Number of tests that reached the mutant                                                             |
+| `testFiles`       | Suggested test files to extend, mapped to their numbers of covering tests                           |
+| `test`            | One covering test to start from: `file`, full `name` and `line` when known                          |
+| `recheck`         | Command to run this mutant again                                                                    |
+| `message`         | First line of the reason of an `Error`, or the first type error of a `CompileError`, when available |
 
 `testFiles` contains at most three suggestions, followed by the file of `test`
 if it was not among them. A count of `0` is a suggestion, not evidence that a
@@ -202,10 +203,10 @@ test reached the mutant. Read `diagnostics` too: an uncovered file may have been
 imported through a built copy rather than through the test runner's transform.
 
 `recheck` keeps the source paths and the `--config`, `--preset`, `--fast`,
-`--parallel-units` and `--incremental` options as given. It leaves out
-`--since`, since the mutant's id already selects it, and the changed lines may
-differ after a commit or rebase. Run the command from the same working directory
-as the original run.
+`--parallel-units`, `--incremental`, `--typecheck` and `--no-typecheck` options
+as given. It leaves out `--since`, since the mutant's id already selects it, and
+the changed lines may differ after a commit or rebase. Run the command from the
+same working directory as the original run.
 
 Long `before` and `after` lines are cut around the change. The compact report
 marks the missing text with `…`. The full report gives `cutStart` and `cutEnd`,
@@ -216,8 +217,8 @@ you need the exact edit.
 ### Statuses
 
 A run gives `status` one of the values `Killed`, `Timeout`, `Survived`,
-`NoCoverage`, `Ignored` and `Error`. [Statuses](/reports#statuses) explains each
-one and how it counts in the score.
+`NoCoverage`, `Ignored`, `CompileError` and `Error`.
+[Statuses](/reports#statuses) explains each one and how it counts in the score.
 
 With `--all`, an ignored mutant includes `ignoredBy`, the directive and its
 position, and `reason` when the comment gives one. It has no re-check command.
@@ -226,17 +227,17 @@ position, and `reason` when the comment gives one. It has no re-check command.
 
 `--verbose` adds the following details to the common mutant fields:
 
-| Fields                    | Meaning                                                                               |
-| ------------------------- | ------------------------------------------------------------------------------------- |
-| `original`, `replacement` | Exact source text and its replacement                                                 |
-| `start`, `end`            | Zero-based UTF-16 offsets; `end` is just past the replaced text                       |
-| `endLine`, `endColumn`    | Position just past the replaced text                                                  |
-| `kind`                    | How to insert the replacement: `expression`, `block`, `element` or `property`         |
-| `coveredBy`               | Covering tests, or `null` for a killed or timed-out mutant                            |
-| `killedBy`, `killedIn`    | The test and test file that decided the verdict, when known                           |
-| `message`, `cause`        | First line of the failure and how the mutant was detected, when known                 |
-| `duration`, `cached`      | Time spent on the mutant in milliseconds, and whether its verdict came from the cache |
-| `path`, `isolatedBecause` | How the verdict was reached, and why an isolated run was needed                       |
+| Fields                    | Meaning                                                                                   |
+| ------------------------- | ----------------------------------------------------------------------------------------- |
+| `original`, `replacement` | Exact source text and its replacement                                                     |
+| `start`, `end`            | Zero-based UTF-16 offsets; `end` is just past the replaced text                           |
+| `endLine`, `endColumn`    | Position just past the replaced text                                                      |
+| `kind`                    | How to insert the replacement: `expression`, `block`, `element` or `property`             |
+| `coveredBy`               | Covering tests, or `null` for a killed or timed-out mutant                                |
+| `killedBy`, `killedIn`    | The test and test file that decided the verdict, when known                               |
+| `message`, `cause`        | First line of the failure and how the mutant was detected, when known                     |
+| `duration`, `cached`      | Time spent on the mutant in milliseconds, and whether its test result came from the cache |
+| `path`, `isolatedBecause` | How the verdict was reached, and why an isolated run was needed                           |
 
 For the same mutant, these fields in the full report describe its exact edit
 (other fields are omitted here):
@@ -300,22 +301,22 @@ case, the isolated run decides the verdict.
 ## Summary and score
 
 Use `summary` for totals, rather than counting `mutants`: the default array
-leaves out killed, timed-out and ignored mutants.
+leaves out killed, timed-out and ignored mutants and compile errors.
 
-| Field                               | Meaning                                                                   |
-| ----------------------------------- | ------------------------------------------------------------------------- |
-| `totalMutants`                      | Number of selected mutants                                                |
-| `totalFiles`                        | Number of mutated files                                                   |
-| `totalTests`                        | Number of tests run without mutants in the files that load a mutated file |
-| `totalKilled`, `totalTimeout`       | Mutants killed or timed out, counted separately                           |
-| `totalSurvived`, `totalNoCoverage`  | Surviving and uncovered mutants, counted separately                       |
-| `totalIgnored`, `totalErrorMutants` | Ignored mutants and mutants with an `Error` verdict, counted separately   |
-| `totalErrors`, `totalWarnings`      | Counts of diagnostics, separate from mutant statuses                      |
-| `score`, `coveredScore`             | Mutation scores, in percent, rounded to two decimal places                |
-| `threshold`                         | Passing score, when set                                                   |
-| `passed`                            | No error diagnostics, no `Error` mutants and no score below the threshold |
-| `duration.total`                    | Duration of the whole run in milliseconds                                 |
-| `totalBatch`                        | Mutants killed or timed out in batch attempts; present in fast mode       |
+| Field                                                    | Meaning                                                                                   |
+| -------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `totalMutants`                                           | Number of selected mutants                                                                |
+| `totalFiles`                                             | Number of mutated files                                                                   |
+| `totalTests`                                             | Number of tests run without mutants in the files that load a mutated file                 |
+| `totalKilled`, `totalTimeout`                            | Mutants killed or timed out, counted separately                                           |
+| `totalSurvived`, `totalNoCoverage`                       | Surviving and uncovered mutants, counted separately                                       |
+| `totalIgnored`, `totalErrorMutants`, `totalCompileError` | Ignored mutants and mutants with an `Error` or `CompileError` verdict, counted separately |
+| `totalErrors`, `totalWarnings`                           | Counts of diagnostics, separate from mutant statuses                                      |
+| `score`, `coveredScore`                                  | Mutation scores, in percent, rounded to two decimal places                                |
+| `threshold`                                              | Passing score, when set                                                                   |
+| `passed`                                                 | No error diagnostics, no `Error` mutants and no score below the threshold                 |
+| `duration.total`                                         | Duration of the whole run in milliseconds                                                 |
+| `totalBatch`                                             | Mutants killed or timed out in batch attempts; present in fast mode                       |
 
 [Score](/reports#score) gives the formula of `score` and `coveredScore`. A score
 with no denominator is absent in the compact report and `null` in the full one.
@@ -327,8 +328,9 @@ run.
 
 The full summary also includes:
 
-- `duration`: adds `startup`, `dryRun`, `isolated` and `batch` timings; `batch`
-  is `null` outside fast mode.
+- `duration`: adds `startup`, `dryRun`, `isolated`, `batch` and `typecheck`
+  timings; `batch` is `null` outside fast mode, `typecheck` when the
+  [type check](/guide/configuration#typecheck) was off or had nothing to check.
 - `totalCached`: verdicts reused from the cache, or `null` when caching was off.
 - `runs`: numbers of test runner runs by kind: `dry`, `isolated`, `batch`,
   `confirmation` and `recovery`. Kinds that did not run are absent.

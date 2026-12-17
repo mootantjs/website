@@ -310,6 +310,7 @@ export default defineConfig({
 | [`parallelUnits`](#parallelunits) | `false`                                                                     | `--parallel-units`, `--no-parallel-units` |
 | [`cache`](#cache)                 | `true`                                                                      | `--cache`, `--no-cache`                   |
 | [`incremental`](#incremental)     | `false`                                                                     | `--incremental`, `--no-incremental`       |
+| [`typecheck`](#typecheck)         | `true`                                                                      | `--typecheck`, `--no-typecheck`           |
 | [`html`](#html)                   | No report                                                                   | `--html`, `--no-html`                     |
 | [`runner`](#runner)               | Detected                                                                    | None                                      |
 | [`timeout`](#timeout)             | `{ factor: 3, constant: 250 }`                                              | None                                      |
@@ -493,6 +494,25 @@ A verdict is reused while these dependencies stay unchanged:
 
 This speeds up runs after an edit, but changes to a caller or another mutated
 file may leave a cached verdict stale.
+
+### `typecheck`
+
+Checks the types of survivors in `.ts`, `.tsx`, `.mts` and `.cts` files. `true`
+by default. `--typecheck` and `--no-typecheck` set it for one run.
+
+Mootant writes each survivor into its file in memory and checks the file with
+the project's `typescript` and the `tsconfig.json` in the project root. A
+survivor that adds a type error ends with [`CompileError`](/reports#statuses):
+the compiler rejects it, so no test needs to kill it, and it stays out of the
+score. Errors of untidy code, such as unused names or unreachable code, do not
+count, and neither do errors in code that the mutant makes unreachable.
+
+The check runs in every run, also when the verdicts come from the cache. Files
+that the root `tsconfig.json` leaves out, files of projects it references, and
+files that have type errors as they are stay unchecked. The check needs a
+`typescript` with a JavaScript API, which TypeScript 7 does not have; without
+one, or when `tsconfig.json` has an error, the run warns with
+[`typecheck-skipped`](/reports/diagnostics#type-check).
 
 ### `html`
 

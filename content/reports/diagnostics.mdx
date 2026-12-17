@@ -189,3 +189,9 @@ file whose run it failed in.
 | `cache-skipped`      | Warning  | Verdicts were not cached, and may not have been reused. Check the message for run errors, a file changed during the run, or a file whose changes cannot be checked. Resolve the reported cause before expecting cache reuse; the next run tests these mutants again. |
 | `cache-write-failed` | Warning  | The cache could not be saved, so the next run will not reuse these verdicts. Check the cache path and filesystem error in the message.                                                                                                                               |
 | `incremental-reuse`  | Warning  | With [`incremental`](/guide/configuration#incremental), some verdicts were reused although only the code around their mutant matched. They may be stale; run with `--no-incremental` to check them.                                                                  |
+
+## Type check
+
+| Code                | Severity | Meaning and next step                                                                                                                                                                                                                |
+| ------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `typecheck-skipped` | Warning  | Survivors were not [type-checked](/guide/configuration#typecheck): TypeScript is missing or has no JavaScript API, as in version 7, `tsconfig.json` has an error, or TypeScript failed. Fix the cause or set `typecheck` to `false`. |

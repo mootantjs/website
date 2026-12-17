@@ -59,6 +59,8 @@ These pages also show how to add your own mutators and presets through plugins.
 5. **Cache.** Mootant [saves](/guide/configuration#cache) the verdicts. A later
    run can reuse them when the mutated file and its tracked inputs have not
    changed.
+6. **Type check.** In a TypeScript project, survivors that do not
+   [type-check](/guide/configuration#typecheck) end with `CompileError`.
 
 The outcome of a retry depends on how the first attempt ended:
 
@@ -83,6 +85,8 @@ mutant written in would give, except in these cases:
   changes timing, can survive, since a failure must repeat to kill. This lowers
   the score. [`unconfirmed-kill`](/reports/diagnostics#unconfirmed-kill) names
   each failure that did not repeat.
+- `CompileError` follows the `tsconfig.json` in the project root, even if the
+  project builds the file with other compiler options.
 - [Compatibility](/guide/compatibility) lists what each test runner can hide,
   such as child processes, which run the original code.
 
