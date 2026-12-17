@@ -18,8 +18,3 @@ permissions:
     skills: false
 
 sideEffectsCache: false
-
-updateConfig:
-  ignoreDependencies:
-    - mootant
-    - oxc-parser
