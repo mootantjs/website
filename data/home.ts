@@ -6,6 +6,7 @@ import IconHook from '@mootant/design/icons/hook.svg'
 import IconBolt from '@mootant/design/icons/bolt.svg'
 
 import { INSTALL_COMMAND, SKILL_COMMAND } from './commands'
+import { NON_BREAKING_SPACE } from './non-breaking-space'
 import { RUNNERS } from './requirements'
 
 /**
@@ -14,7 +15,7 @@ import { RUNNERS } from './requirements'
 export const HERO = {
   description:
     'Mootant makes small changes to your code and checks whether your tests catch them. Every change that slips through is a missing case or a weak assertion. Fix them yourself or hand them to your AI agent.',
-  slogan: 'Mutation testing for JavaScript and\u{A0}TypeScript',
+  slogan: `Mutation testing for JavaScript and${NON_BREAKING_SPACE}TypeScript`,
   title: 'Your tests pass. But do they work?',
   install: INSTALL_COMMAND,
 }

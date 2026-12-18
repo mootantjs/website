@@ -11,6 +11,8 @@ import IconKimi from '@mootant/design/icons/kimi.svg'
 import IconQwen from '@mootant/design/icons/qwen.svg'
 import IconZed from '@mootant/design/icons/zed.svg'
 
+import { NON_BREAKING_SPACE } from './non-breaking-space'
+
 /**
  * Agents that the agent skill page shows, in alphabetical order and by the
  * names the installer gives them. The installer supports more agents, and the
@@ -33,7 +35,7 @@ export const AGENTS = {
   ],
   more: {
     url: 'https://github.com/vercel-labs/skills/blob/main/docs/agents.md',
-    text: 'and\u{A0}every other agent skills.sh supports',
+    text: `and${NON_BREAKING_SPACE}every other agent skills.sh supports`,
   },
   label: 'Works in',
 }
