@@ -546,32 +546,37 @@ export function callOtherClass(hours: number): TimeInput {
 }
 ```
 
-The test below expects the configuration from [Add an option](#add-an-option),
-with `getters` on. It runs `list` on the file and keeps the changes of
-`date-setter`: each has a `focus` and a `line`, and a skipped change also has
-its `rule`:
+The test below lists the file with `listMutants` from `mootant/testing`. It
+takes the keys of a configuration that decide the mutators: here the plugin and
+`date-setter` with `getters` on, as in [Add an option](#add-an-option). Each
+change has a `focus` and a `line`, and a skipped change also has its `rule`:
 
 ```ts
-import { execSync } from 'node:child_process'
+import { listMutants } from 'mootant/testing'
+import { readFile } from 'node:fs/promises'
 import { expect, it } from 'vitest'
 
-interface Change {
-  focus: { replacement: string; original: string }
-  mutator: string
-  rule?: string
-  line: number
-}
+import dates from './dates.ts'
 
-it('swaps date methods and skips other classes', () => {
-  let output = execSync('npx mootant list mootant/cases.ts --skipped --json', {
-    encoding: 'utf8',
+it('swaps date methods and skips other classes', async () => {
+  let { mutants, skipped = [] } = await listMutants({
+    code: await readFile(new URL('cases.ts', import.meta.url), 'utf8'),
+    mutators: { 'dates/date-setter': ['on', { getters: true }] },
+    filename: 'mootant/cases.ts',
+    plugins: { dates },
+    skipped: true,
   })
-  let report = JSON.parse(output) as { skipped: Change[]; mutants: Change[] }
-  let changes = [...report.mutants, ...report.skipped]
-    .filter(change => change.mutator === 'dates/date-setter')
-    .map(({ focus, line, rule }) =>
-      [line, focus.original, '→', focus.replacement, rule].join(' ').trim(),
-    )
+  let changes = [...mutants, ...skipped].map(change =>
+    [
+      change.line,
+      change.focus?.original,
+      '→',
+      change.focus?.replacement,
+      'rule' in change ? change.rule : '',
+    ]
+      .join(' ')
+      .trim(),
+  )
   expect(changes).toEqual([
     '12 setHours → setMinutes',
     '19 setHours → setMinutes',
@@ -580,6 +585,12 @@ it('swaps date methods and skips other classes', () => {
   ])
 })
 ```
+
+`listMutants` lists the snippet as `list` lists a file, in the process of the
+test, without the CLI or a configuration file. Unlike a configuration file, it
+applies no preset when `extends` is omitted, so only the mutators in `mutators`
+run. The promise rejects when a mutator throws, returns a text that can't
+replace its node, or writes a mutant that the file can't host.
 
 Line 23, `date[setHours](hours)`, gets no change. Without the check of
 `callee.computed`, it gets `setHours → setMinutes`, and the test fails.
@@ -605,17 +616,17 @@ each method.
 
 ### `context`
 
-| Property              | What it gives                                                                                                                                                                                                                                   |
-| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `options`             | Options of the mutator, merged over `meta.defaultOptions`                                                                                                                                                                                       |
-| `settings`            | [Settings](/guide/configuration#settings) of the preset, such as `loggers` and `timeouts`                                                                                                                                                       |
-| `sourceCode`          | The text, comments and tree of the file, with helpers such as `getText`, `getParent`, `getBinding` and `editText`                                                                                                                               |
-| `syntax`              | Answers about the position of a node, such as `getChainRoot` and `getEnclosingFunction`                                                                                                                                                         |
-| `hints`               | What Mootant knows about the runtime type of an expression: `canBe`, `cannotBe`, `isOnly` and `getType`                                                                                                                                         |
-| `isEnabled(id)`       | Whether the preset turned on the mutator with this id: a full id, or `./name` for a mutator of the same plugin                                                                                                                                  |
-| `isActive(id, range)` | Whether a mutant of the mutator with this id, full or `./name`, placed at the start of the range will run: the mutator is on, and no ignore comment covers that place. Pass the `focus` of the mutant, or the node it replaces when it has none |
-| `file`                | Path of the file as reports print it                                                                                                                                                                                                            |
-| `id`                  | Full id of the running mutator, such as `dates/date-setter`                                                                                                                                                                                     |
+| Property              | What it gives                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `options`             | Options of the mutator, merged over `meta.defaultOptions`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| `settings`            | [Settings](/guide/configuration#settings) of the preset, such as `loggers` and `timeouts`                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| `sourceCode`          | The text, comments and tree of the file, with helpers such as `getText`, `getParent`, `getBinding` and `editText`. `getImport(identifier)` tells which value import a name refers to: `{ kind: 'named', source: 'react', name: 'useEffect' }`, with the name `default` for a default import, or `{ kind: 'namespace', source: 'react', name: null }` for `import * as React`. It gives `null` for a name that another declaration binds, such as a parameter that shadows the import, for a type-only import, a global or an undeclared name |
+| `syntax`              | Answers about the position of a node, such as `getChainRoot` and `getEnclosingFunction`                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| `hints`               | What Mootant knows about the runtime type of an expression: `canBe`, `cannotBe`, `isOnly` and `getType`                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| `isEnabled(id)`       | Whether the preset turned on the mutator with this id: a full id, or `./name` for a mutator of the same plugin                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| `isActive(id, range)` | Whether a mutant of the mutator with this id, full or `./name`, placed at the start of the range will run: the mutator is on, and no ignore comment covers that place. Pass the `focus` of the mutant, or the node it replaces when it has none                                                                                                                                                                                                                                                                                              |
+| `file`                | Path of the file as reports print it                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `id`                  | Full id of the running mutator, such as `dates/date-setter`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 
 ### Replacement
 
