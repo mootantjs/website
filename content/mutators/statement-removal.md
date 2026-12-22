@@ -218,7 +218,7 @@ explains the categories.
 | Only waits for a timer delay                                                                | `await setTimeout(500)` → `;`                         | `timer-delay`, noise             |
 | `continue` that ends the loop body anyway                                                   | `continue` → `;`                                      | `loop-end`, equivalent           |
 | Mootant can't switch a mutant on here                                                       | `total = price * quantity` → `;` in `$:`              | `invalid-target`, invalid        |
-| Read by the Vue or Svelte compiler as written                                               | `defineProps(['price'])` → `;`                        | `compiler-macro`, invalid        |
+| Read as written by the Vue or Svelte compiler, or by a [macro](/guide/compatibility#macros) | `defineProps(['price'])` → `;`                        | `compiler-macro`, invalid        |
 
 Changes that come back:
 

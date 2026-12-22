@@ -3,8 +3,8 @@
  * preset.
  */
 export const PRESET_STATS = [
-  { command: 'mootant list src', name: 'recommended', mutants: 100 },
-  { command: 'mootant list src --preset strict', name: 'strict', mutants: 142 },
+  { command: 'mootant list src', name: 'recommended', mutants: 101 },
+  { command: 'mootant list src --preset strict', name: 'strict', mutants: 143 },
 ]
 
 /**

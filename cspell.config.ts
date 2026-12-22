@@ -4,7 +4,6 @@ export default defineConfig({
   words: [
     'azat',
     'backorder',
-    'dpca',
     'fediverse',
     'formatjs',
     'freeship',

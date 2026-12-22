@@ -2,7 +2,7 @@
 title: Compatibility
 description:
   Supported Node.js versions, test runners and source files, with the limits of
-  Vitest, Jest, Mocha, Node Test, Vue, Svelte and Astro support.
+  Vitest, Jest, Mocha, Node Test, Vue, Svelte, Astro and JSX support.
 keywords:
   - mutation testing
   - compatibility
@@ -13,6 +13,7 @@ keywords:
   - vue
   - svelte
   - astro
+  - jsx
 ---
 
 Mootant runs with **Vitest 5, Jest 29.7 or later, Mocha 10 to 12, or Node
@@ -395,3 +396,24 @@ still be mutated.
 `mootant list` reads code between the leading `---` lines of an Astro file and
 in its `<script>` blocks. Astro templates are not mutated. `mootant run` skips
 Astro components with a warning and runs the other files.
+
+## JSX
+
+Mootant switches JSX mutants on with code in braces, which works where JSX turns
+into function calls, as in React or Preact. Solid compiles JSX into templates
+instead, so in Solid code Mootant skips the changes it would put into a
+template, such as a change of a child element, as `invalid-target`.
+
+Mootant reads a file as Solid code when it imports `solid-js` or uses JSX that
+only Solid accepts, such as `classList`. In a Solid file without them, the code
+that switches mutants on can change what Solid builds even with no mutant on: if
+a test notices, the file's mutants end with `Error`; see
+[`instrumentation-break`](/reports/diagnostics#instrumentation-break). Add
+`/** @jsxImportSource solid-js */` at the top of such a file.
+
+## Macros
+
+Mootant leaves the code inside a build-time macro unchanged, such as the text of
+Lingui's `<Trans>`, when the file imports the macro from `fbt` or from a module
+whose name ends in `.macro` or `/macro`, such as `twin.macro` or
+`@lingui/react/macro`.

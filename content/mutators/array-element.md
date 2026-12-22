@@ -145,10 +145,11 @@ explains the categories.
 | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------ | ------------------------------- |
 | Removes code that has a finer mutant inside                                                                                    | `[subtotal * rate, tax]` → `[tax]`               | `solitary`, subsumed            |
 | A React hook behaves the same with `[undefined]`                                                                               | `[]` → `[undefined]` in `useEffect(load, [])`    | `hook-dependencies`, equivalent |
+| The dependency stays the same object across renders, such as a `useState` setter                                               | `[cart, setCart]` → `[cart]` in `useCallback()`  | `stable-identity`, equivalent   |
 | `join('')` writes `undefined` as an empty string                                                                               | `[]` → `[undefined]` in `let parts = []`         | `joined-array`, equivalent      |
 | May keep a loop running forever                                                                                                | `[...box, item]` → `[...box]`                    | `loop-advance`, timeout         |
 | Same code as another mutant                                                                                                    | `[sku, sku]` → `[sku]`                           | `duplicate`, duplicate          |
-| Read by the Vue or Svelte compiler as written                                                                                  | `['sku']` → `[]` in `defineProps()`              | `compiler-macro`, invalid       |
+| Read as written by the Vue or Svelte compiler, or by a [macro](/guide/compatibility#macros)                                    | `['sku']` → `[]` in `defineProps()`              | `compiler-macro`, invalid       |
 | More than eight elements require a copy of the whole array to remove each one, as in a Svelte template or an array with a hole | `['a', 'b', …]` → `['b', …]` in a Svelte `class` | `literal-copies`, invalid       |
 
 The [`coarseMutants`](/guide/configuration#coarsemutants) setting brings back

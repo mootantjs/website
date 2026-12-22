@@ -104,7 +104,7 @@ the ones that reached it. Timings vary between runs.
     "totalFiles": 1,
     "passed": false
   },
-  "schemaVersion": 5,
+  "schemaVersion": 6,
   "diagnostics": [],
   "command": "run",
   "listed": "actionable",
@@ -146,7 +146,7 @@ Both `run` and `list` use these fields, in either format:
 
 | Field           | Meaning                                                                                               |
 | --------------- | ----------------------------------------------------------------------------------------------------- |
-| `schemaVersion` | Version of the report format, currently `5`                                                           |
+| `schemaVersion` | Version of the report format, currently `6`                                                           |
 | `command`       | `"run"`, or `"list"` for [listing mutants](#list-without-running-tests)                               |
 | `preset`        | The `--preset` id, or the ids in [`extends`](/guide/configuration#presets), comma-separated           |
 | `diagnostics`   | Problems found while listing or running mutants                                                       |
@@ -185,7 +185,9 @@ format. Both formats have the same schema version.
 
 Each mutant has a full `id`, its `mutator`, `file`, `line`, `column` and
 `status`. Paths use `/` separators and are relative to the
-[project root](/guide/configuration#project-root).
+[project root](/guide/configuration#project-root). In the compact report, `line`
+and `column` of a mutant with `before` and `after` are where the change they
+show starts.
 
 For mutants to act on, the compact report also gives:
 
@@ -264,10 +266,10 @@ Lines and columns are one-based. Columns and offsets count UTF-16 code units, as
 JavaScript strings do. `focus` has its own text and position, but only marks the
 part to display. Use the mutant's full range and replacement for the edit.
 
-For `expression`, put the replacement in parentheses; for a quoted JSX
-attribute, put those parentheses in braces too. For `block`, wrap it in braces.
-For `element` and `property`, insert it as written: the replaced range includes
-the removed item's comma.
+For `expression`, put the replacement in parentheses; for a quoted JSX attribute
+value or an element among JSX children, put those parentheses in braces too. For
+`block`, wrap it in braces. For `element` and `property`, insert it as written:
+the replaced range includes the removed item's comma.
 
 `coveredBy`, `tests`, `test` and `testFiles` are `null` for killed and timed-out
 mutants. Use `killedBy` or `killedIn` instead. A test object has `file`, `name`

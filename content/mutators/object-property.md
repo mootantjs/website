@@ -122,7 +122,7 @@ explains the categories.
 | Reason                                                                                          | Example                                         | Rule                         |
 | ----------------------------------------------------------------------------------------------- | ----------------------------------------------- | ---------------------------- |
 | Removes code that has a finer mutant inside                                                     | `{ code, rate: 0.1 }` → `{ code }`              | `solitary`, subsumed         |
-| Read by the Vue or Svelte compiler as written                                                   | `{ sku: String }` → `{}` in `defineProps()`     | `compiler-macro`, invalid    |
+| Read as written by the Vue or Svelte compiler, or by a [macro](/guide/compatibility#macros)     | `{ sku: String }` → `{}` in `defineProps()`     | `compiler-macro`, invalid    |
 | Removes an `Intl` option equal to its default                                                   | `{ style: 'decimal' }` → `{}`                   | `default-option`, equivalent |
 | May keep a loop running forever                                                                 | `{ page, done }` → `{ page }`                   | `loop-advance`, timeout      |
 | Same code as another mutant                                                                     | `{ id, id, total }` → `{ id, total }`           | `duplicate`, duplicate       |
