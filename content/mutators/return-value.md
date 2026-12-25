@@ -34,14 +34,16 @@ something else, such as a cart with items, and a check of the exact value.
 In a `return` statement and in an arrow function without braces, the returned
 value becomes a fixed value that Mootant picks from type hints:
 
-| Code                | Mutant             | Type                         |
-| ------------------- | ------------------ | ---------------------------- |
-| `product.name`      | `''`               | String                       |
-| `cart.items.length` | `0`                | Number                       |
-| `order.cents`       | `0n`               | BigInt                       |
-| `cart.items`        | `[]`               | Array                        |
-| `hasCoupon(cart)`   | `true` and `false` | Boolean                      |
-| `lookup(sku)`       | `undefined`        | Any other, such as an object |
+| Code                     | Mutant             | Type                                             |
+| ------------------------ | ------------------ | ------------------------------------------------ |
+| `product.name`           | `''`               | String                                           |
+| `cart.items.length`      | `0`                | Number                                           |
+| `order.cents`            | `0n`               | BigInt                                           |
+| `cart.items`             | `[]`               | Array                                            |
+| `hasCoupon(cart)`        | `true` and `false` | Boolean                                          |
+| `new Date(order.paidAt)` | `new Date(0)`      | Date                                             |
+| `findProduct(sku)`       | `null`             | Any other with `null`, such as `Product \| null` |
+| `lookup(sku)`            | `undefined`        | Any other, such as an object                     |
 
 Mootant reads the type from an annotation or from the return type of the
 function. When neither is known, the mutant is `undefined`: for `product.name`
@@ -132,8 +134,11 @@ With the mutant, `itemCount` returns 0 instead of 2.
 
 Checks for the other mutants:
 
-- `''`, `0n`, `[]` and `undefined`: an input with another result, and `toBe` or
-  `toEqual`. `toBeDefined()` catches only `undefined`.
+- `''`, `0n`, `[]`, `null` and `undefined`: an input with another result, and
+  `toBe` or `toEqual`. `toBeDefined()` catches only `undefined`.
+- `new Date(0)`: the expected date, such as
+  `expect(paidAt(order)).toEqual(new Date('2026-01-15'))`.
+  `toBeInstanceOf(Date)` passes for any date.
 - `true` and `false`: one test for each result. For the callback of `some()`,
   test a list with a product in stock and one whose products are all sold out.
 - `Promise.resolve(…)`: `await` the result and check its value.
