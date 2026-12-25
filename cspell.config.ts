@@ -4,6 +4,8 @@ export default defineConfig({
   words: [
     'azat',
     'backorder',
+    'bunfig',
+    'bunx',
     'fediverse',
     'formatjs',
     'freeship',
@@ -27,6 +29,7 @@ export default defineConfig({
     'shikijs',
     'skus',
     'takumi',
+    'unswitched',
     'usefathom',
     'ustar',
     'wordmark',

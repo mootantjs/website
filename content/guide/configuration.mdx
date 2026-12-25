@@ -303,7 +303,7 @@ export default defineConfig({
 | --------------------------------- | --------------------------------------------------------------------------- | ----------------------------------------- |
 | [`paths`](#paths)                 | None                                                                        | The paths after `mootant run`             |
 | [`threshold`](#threshold)         | None                                                                        | `--threshold`                             |
-| [`concurrency`](#concurrency)     | `maxWorkers` of Vitest or Jest, CPU cores minus one for Mocha and Node Test | `--concurrency`                           |
+| [`concurrency`](#concurrency)     | `maxWorkers` of Vitest or Jest, `--parallel` of Bun, or CPU cores minus one | `--concurrency`                           |
 | [`fast`](#fast)                   | `false`                                                                     | `--fast`, `--no-fast`                     |
 | [`parallelUnits`](#parallelunits) | `false`                                                                     | `--parallel-units`, `--no-parallel-units` |
 | [`cache`](#cache)                 | `true`                                                                      | `--cache`, `--no-cache`                   |
@@ -328,8 +328,8 @@ is 1. No threshold by default. The `--threshold` option sets it for one run.
 ### `concurrency`
 
 The maximum number of test files to run at once. By default, Mootant uses the
-`maxWorkers` of Vitest or Jest, or the number of CPU cores minus one for Mocha
-and Node Test. The `--concurrency` option sets it for one run.
+`maxWorkers` of Vitest or Jest, the number in `bun test --parallel=<n>`, or the
+number of CPU cores minus one. The `--concurrency` option sets it for one run.
 
 This limits running test files, not the total number of worker processes.
 Mootant may also start idle processes for upcoming test files. The limit for
@@ -340,14 +340,14 @@ these spare processes is the number of CPU cores left after subtracting
 
 Fast mode tries many mutants in one test run and trusts their kills. It is
 faster, but a kill may be false, and tests that run concurrently run one at a
-time. It works with Vitest and changes nothing with Jest, Mocha and Node Test.
-`false` by default. `--fast` and `--no-fast` set it for one run.
+time. It works with Vitest and changes nothing with the other runners. `false`
+by default. `--fast` and `--no-fast` set it for one run.
 
 ### `parallelUnits`
 
 Runs a test file for several mutants at once. This speeds up runs where a few
-test files cover most mutants. It works with Vitest, Mocha and Node Test and
-changes nothing with Jest. `false` by default. `--parallel-units` and
+test files cover most mutants. It works with every runner but Jest, where it
+changes nothing. `false` by default. `--parallel-units` and
 `--no-parallel-units` set it for one run.
 
 Turn it on only if a test file can safely run twice at once: its tests use no
@@ -383,6 +383,11 @@ A verdict is reused while the mutated file and the inputs read by its tests stay
 unchanged. Tracked inputs include files, environment variables and, with Vitest,
 `provide` and `define` values. A kill by a crash and a `Timeout` caused by
 exceeding the time limit depend on the load of the machine and are never cached.
+Neither are verdicts of test files whose inputs Mootant cannot tell:
+
+- With Vitest, those that use `Object.keys(import.meta.glob(…))`.
+- With Bun, those that use `Bun.build`, `bun:ffi`, macros, `import.meta.glob`,
+  or HTML pages or a folder route of `Bun.serve`.
 
 Mootant tracks files read by tests, including files outside the project root,
 such as workspace fixtures, and files of installed packages. Inputs that need
@@ -402,6 +407,9 @@ starts the test runner as usual. Runs with `--mutant` or `--since`, and runs in
 Delete the cache directory after changes to:
 
 - Inputs that only child processes or workers read, or data from the network.
+- Files that only native code reads, such as SQLite databases opened with
+  `node:sqlite` or `better-sqlite3`. With Bun, Mootant tracks databases of
+  `bun:sqlite` and `node:sqlite`.
 - Installed packages that only the test runner loads, such as Vite plugins,
   packages that global setup imports, a test environment or Jest's transformers,
   made by hand or by a script such as `patch-package`.
@@ -456,6 +464,8 @@ Mootant does not save a dry run for reuse if:
 - A test file fails, then passes when it runs again.
 - A file changes during the run. A note or a warning may name that file.
 - The test runner reports a problem as it stops.
+- Mootant warns with
+  [`unswitched-child`](/reports/diagnostics#unswitched-child).
 - Mootant cannot tell which files a test file read.
 - Mootant cannot list a directory of the project.
 
@@ -523,10 +533,10 @@ report only with `--html`, so a re-check keeps the report of the whole run. With
 
 ### `runner`
 
-The test runner: `'vitest'`, `'jest'`, `'mocha'`, `'node-test'` or an adapter
-object. By default, Mootant detects it, and a runner that the test scripts of
-`package.json` call in a form Mootant reads wins over one that is only
-installed.
+The test runner: `'vitest'`, `'jest'`, `'mocha'`, `'node-test'`, `'bun'` or an
+adapter object. By default, Mootant detects it, and a runner that the test
+scripts of `package.json` call in a form Mootant reads wins over one that is
+only installed.
 
 To run Vitest with another configuration file than the one it finds, import the
 adapter from `mootant/vitest`. The path is relative to the root of the project:
@@ -622,6 +632,30 @@ export default defineConfig({
 
 </details>
 
+The adapter of Bun comes from `mootant/bun`:
+
+```ts
+import { defineConfig } from 'mootant'
+import { bunAdapter } from 'mootant/bun'
+
+export default defineConfig({
+  run: {
+    runner: bunAdapter({ command: 'bun test --timeout 10000 src' }),
+  },
+})
+```
+
+<details>
+<summary>Options of `bunAdapter`</summary>
+
+- `command`: the test command as a script of `package.json` has it, with one
+  `bun test` call, such as `bun test --timeout 10000 src`. Mootant reads its
+  variables, flags and files and never runs it. Taken from the test scripts by
+  default.
+- `env`: environment variables added to the test processes
+
+</details>
+
 ### `timeout`
 
 The time limit for running a test file with a mutant. Defaults to
@@ -646,14 +680,13 @@ Increase `constant` for such mutants, or ignore them with a
 [comment](/mutators#ignore-mutants).
 
 If a test times out before reaching the mutant, that timeout does not count as
-detecting it. This applies both to the test runner's own timeout and, with
-Vitest, Mootant's time limit.
+detecting it. This applies both to the test runner's own timeout and, except
+with Node Test, to Mootant's time limit.
 
 If the timeout prevents the tests that cover the mutant from reaching it,
 Mootant runs the test file again with the same limit. If this happens again, the
 mutant receives `Error`, unless another test file detects it. An `Error` fails
-the run. On a busy machine, increase that test's own timeout, or `constant` with
-Vitest.
+the run. On a busy machine, increase that test's own timeout, or `constant`.
 
 ### `hitLimit`
 

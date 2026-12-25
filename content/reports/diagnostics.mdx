@@ -117,6 +117,15 @@ where Mootant cannot switch mutants. Mutants that no test killed end with
 Check whether global setup or a custom test environment imports the named file.
 See the [runner's mutation limits](/guide/compatibility).
 
+### `unswitched-child`
+
+**Warning.** Tests that run with Bun load mutated files in workers or child
+processes, where Mootant cannot switch mutants. A survivor or a mutant without
+coverage in these files may be false.
+
+To check the mutants of a named file, test its functions in the test process
+itself. See the [limits of Bun](/guide/compatibility#bun).
+
 ### `unrepeatable-test`
 
 **Warning.** A test gave different results in two runs without mutants, so it

@@ -99,7 +99,7 @@ export const WHY = {
     },
     {
       description:
-        'Use your existing Vitest, Jest, Mocha or Node Test setup. JavaScript and TypeScript work with all four, Vue and Svelte with Vitest.',
+        'Use your existing Vitest, Jest, Mocha, Node Test or Bun setup. JavaScript and TypeScript work with all five, Vue and Svelte with Vitest and Bun.',
       title: 'Fits your stack',
       icon: IconPuzzle,
     },
