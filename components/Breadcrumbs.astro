@@ -5,10 +5,9 @@ import { getPageUrl, pages } from '../utils/pages'
 
 let url = getPageUrl(Astro.url.pathname)
 let section = pages.find(
-  ({ url: sectionUrl, links }) =>
-    sectionUrl === url || links.some(link => link.url === url),
+  ({ links, href }) => href === url || links.some(link => link.href === url),
 )
-let page = section?.links.find(link => link.url === url)
+let page = section?.links.find(link => link.href === url)
 
 /* The section links to its own page, if it has one, when a page of it is
    open. */
@@ -16,7 +15,7 @@ let items: { title: string; href?: string }[] = []
 if (section) {
   items =
     page ?
-      [{ title: section.title, href: section.url }, { title: page.title }]
+      [{ title: section.title, href: section.href }, { title: page.title }]
     : [{ title: section.title }]
 }
 ---

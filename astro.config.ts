@@ -12,7 +12,6 @@ import browserslist from 'browserslist'
 import sitemap from '@astrojs/sitemap'
 import mdx from '@astrojs/mdx'
 
-import { getInlineScriptHashes } from './plugins/get-inline-script-hashes'
 import { rehypeHeadingAnchors } from './plugins/rehype-heading-anchors'
 import { rehypeMutantChanges } from './plugins/rehype-mutant-changes'
 import { rehypeCopyButtons } from './plugins/rehype-copy-buttons'
@@ -64,17 +63,6 @@ export default defineConfig({
       theme: shikiTheme,
     },
   },
-  security: {
-    csp: {
-      scriptDirective: {
-        hashes: getInlineScriptHashes(new URL('client/', import.meta.url)),
-        resources: ["'self'", 'cdn.usefathom.com'],
-      },
-      styleDirective: {
-        resources: ["'self'", "'unsafe-inline'"],
-      },
-    },
-  },
   vite: {
     css: {
       lightningcss: {
@@ -85,6 +73,16 @@ export default defineConfig({
         ),
       },
       transformer: 'lightningcss',
+    },
+  },
+  security: {
+    csp: {
+      scriptDirective: {
+        resources: ["'self'", 'cdn.usefathom.com'],
+      },
+      styleDirective: {
+        resources: ["'self'", "'unsafe-inline'"],
+      },
     },
   },
   experimental: {

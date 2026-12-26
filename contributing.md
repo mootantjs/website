@@ -34,7 +34,6 @@ The dev server does not watch `node_modules`. Restart it after updating Mootant.
 
 ```
 website/
-├── client/           # Scripts inlined into pages, hashed for the CSP
 ├── components/       # Astro components and captured CLI output (*.ansi)
 ├── content/          # Pages: guide, reports, advanced, mutators, community
 │   └── community/    # changelog.md and contributing.md copied from Mootant

@@ -3,7 +3,7 @@ import Header from '@mootant/design/components/Header.astro'
 import Search from '@mootant/design/components/Search.astro'
 import { version } from 'mootant/package.json'
 
-import Sidebar from './Sidebar/Sidebar.astro'
+import Sidebar from './Sidebar.astro'
 
 let github = 'https://github.com/mootantjs/mootant'
 
@@ -28,6 +28,6 @@ let links = [
   />
   <Sidebar
     slot="mobile-navigation"
-    isMobileOnly
+    mobile
   />
 </Header>

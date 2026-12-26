@@ -77,7 +77,7 @@ async function getEntryDocuments(
   url: string,
 ): Promise<SearchDocument[]> {
   let { remarkPluginFrontmatter } = await render(entry)
-  let group = pages.find(({ links }) => links.some(link => link.url === url))
+  let group = pages.find(({ links }) => links.some(link => link.href === url))
   return getSearchDocuments(
     remarkPluginFrontmatter['searchSections'] as SearchSection[],
     url,

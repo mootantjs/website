@@ -1,0 +1,17 @@
+---
+import Sidebar from '@mootant/design/components/Sidebar.astro'
+
+import { getPageUrl, pages } from '../utils/pages'
+
+interface Props {
+  mobile?: boolean
+}
+
+let { mobile = false } = Astro.props
+---
+
+<Sidebar
+  current={getPageUrl(Astro.url.pathname)}
+  sections={pages}
+  {mobile}
+/>

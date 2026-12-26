@@ -114,9 +114,9 @@ export async function getMarkdownSections(): Promise<MarkdownSection[]> {
   ]
   let mutators = await getCollection('mutators')
   return Promise.all(
-    pages.map(async ({ links, title, url }) => ({
+    pages.map(async ({ links, title, href }) => ({
       pages: await Promise.all(
-        [...new Set([url, ...links.map(link => link.url)])]
+        [...new Set([href, ...links.map(link => link.href)])]
           .filter(pageUrl => pageUrl !== undefined)
           .map(pageUrl => getPage(pageUrl, guides, mutators)),
       ),

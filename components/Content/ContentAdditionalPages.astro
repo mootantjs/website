@@ -6,12 +6,12 @@ import ContentFooterLink from './ContentFooterLink.astro'
 import { getPageUrl, pages } from '../../utils/pages'
 
 let url = getPageUrl(Astro.url.pathname)
-let links = pages.flatMap(({ links: sectionLinks, url: sectionUrl, title }) =>
-  sectionUrl && sectionLinks.every(link => link.url !== sectionUrl) ?
-    [{ url: sectionUrl, title }, ...sectionLinks]
+let links = pages.flatMap(({ links: sectionLinks, title, href }) =>
+  href && sectionLinks.every(link => link.href !== href) ?
+    [{ title, href }, ...sectionLinks]
   : sectionLinks,
 )
-let index = links.findIndex(link => link.url === url)
+let index = links.findIndex(link => link.href === url)
 /* On the first page and on pages missing from the list, `index - 1` is
    negative and finds no page. */
 let previousPage = links[index - 1]
@@ -25,7 +25,7 @@ let nextPage = index === -1 ? undefined : links[index + 1]
   >
     {previousPage && (
       <ContentFooterLink
-        url={previousPage.url}
+        url={previousPage.href}
         class="page card-link"
         title="Previous page"
         rel="prev"
@@ -37,7 +37,7 @@ let nextPage = index === -1 ? undefined : links[index + 1]
     {nextPage && (
       <ContentFooterLink
         class="page card-link next"
-        url={nextPage.url}
+        url={nextPage.href}
         title="Next page"
         rel="next"
       >

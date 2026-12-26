@@ -5,12 +5,12 @@ import { communityPages } from './community-pages'
 interface Section {
   links: Page[]
   title: string
-  url?: string
+  href?: string
 }
 
 interface Page {
   title: string
-  url: string
+  href: string
 }
 
 let mutators = await getCollection('mutators')
@@ -24,96 +24,93 @@ export let pages: Section[] = [
   {
     links: [
       {
-        url: '/guide/introduction',
+        href: '/guide/introduction',
         title: 'Introduction',
       },
       {
-        url: '/guide/getting-started',
+        href: '/guide/getting-started',
         title: 'Getting started',
       },
       {
         title: 'CLI reference',
-        url: '/guide/cli',
+        href: '/guide/cli',
       },
       {
-        url: '/guide/configuration',
+        href: '/guide/configuration',
         title: 'Configuration',
       },
       {
-        url: '/guide/compatibility',
+        href: '/guide/compatibility',
         title: 'Compatibility',
       },
       {
         title: 'Browser UI',
-        url: '/guide/ui',
+        href: '/guide/ui',
       },
     ],
-    url: '/guide/introduction',
+    href: '/guide/introduction',
     title: 'Guide',
   },
   {
     links: mutators
-      .map(({ data: { title }, id }) => ({ url: `/mutators/${id}`, title }))
+      .map(({ data: { title }, id }) => ({ href: `/mutators/${id}`, title }))
       .toSorted(({ title: a }, { title: b }) => a.localeCompare(b)),
     title: 'Mutators',
-    url: '/mutators',
+    href: '/mutators',
   },
   {
     links: [
       {
+        href: '/reports/html',
         title: 'HTML report',
-        url: '/reports/html',
       },
       {
+        href: '/reports/json',
         title: 'JSON report',
-        url: '/reports/json',
       },
       {
+        href: '/reports/agent',
         title: 'Agent report',
-        url: '/reports/agent',
       },
       {
+        href: '/reports/github',
         title: 'GitHub report',
-        url: '/reports/github',
       },
       {
-        url: '/reports/diagnostics',
+        href: '/reports/diagnostics',
         title: 'Diagnostics',
       },
     ],
     title: 'Reports',
-    url: '/reports',
+    href: '/reports',
   },
   {
     title: 'Agent skill',
-    url: '/agent-skill',
+    href: '/agent-skill',
     links: [],
   },
   {
     links: [
       {
-        url: '/advanced/plugins',
+        href: '/advanced/plugins',
         title: 'Plugins',
       },
       {
-        url: '/advanced/custom-mutators',
+        href: '/advanced/custom-mutators',
         title: 'Custom mutators',
       },
     ],
     title: 'Advanced',
-    url: '/advanced',
+    href: '/advanced',
   },
   {
     links: [
       communityPages.branding,
       communityPages.contributing,
       communityPages.changelog,
-    ].map(({ title, url }) => ({
-      title,
-      url,
-    })),
+    ].map(({ title, url }) => ({ href: url, title })),
     title: 'Community',
-    url: '/community',
+    href: '/community',
   },
 ]
 

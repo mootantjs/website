@@ -10,8 +10,8 @@ import ContentMarkdownLink from '../components/Content/ContentMarkdownLink.astro
 import ContentEditLink from '../components/Content/ContentEditLink.astro'
 import ContentOutline from '../components/Content/ContentOutline.astro'
 import ContentFooter from '../components/Content/ContentFooter.astro'
-import Sidebar from '../components/Sidebar/Sidebar.astro'
 import Breadcrumbs from '../components/Breadcrumbs.astro'
+import Sidebar from '../components/Sidebar.astro'
 import Header from '../components/Header.astro'
 import Footer from '../components/Footer.astro'
 import Head from '../components/Head.astro'
@@ -69,24 +69,6 @@ let { keywords = [], headings = [], description, editLink, title } = Astro.props
 
 <script>
   import { track } from '../utils/track'
-
-  for (let scroller of document.querySelectorAll<HTMLElement>(
-    '[data-scrollbar]',
-  )) {
-    let hideTimer: ReturnType<typeof setTimeout> | undefined
-
-    scroller.addEventListener(
-      'scroll',
-      () => {
-        scroller.dataset['scrolling'] = ''
-        clearTimeout(hideTimer)
-        hideTimer = setTimeout(() => {
-          delete scroller.dataset['scrolling']
-        }, 700)
-      },
-      { passive: true },
-    )
-  }
 
   let resetTimers = new WeakMap<
     HTMLButtonElement,
