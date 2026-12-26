@@ -11,6 +11,8 @@ keywords:
   - test quality
 ---
 
+import UiPreview from '../../components/UiPreview.astro'
+
 Add `--ui` to `mootant run` to work from the browser. **Mootant shows your files
 and runs only what you pick:** the whole command, a folder, a file or one
 mutant. The page is the [HTML report](/reports/html) with the results of every
@@ -36,6 +38,8 @@ run leaves those files out, and they leave the list.
 or `--preset`, apply to every run. If Mootant cannot list the mutants, such as
 with a broken configuration, it prints the error and exits with code 1 without
 starting the server.
+
+<UiPreview />
 
 ## Run from the page
 

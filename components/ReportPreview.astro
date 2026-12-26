@@ -2,6 +2,7 @@
 import IconExternalLink from '@mootant/design/icons/external-link.svg'
 
 import { REPORT_PREVIEW } from '../data/guide'
+import Screenshot from './Screenshot.astro'
 
 let { description, action } = REPORT_PREVIEW
 ---
@@ -13,23 +14,9 @@ let { description, action } = REPORT_PREVIEW
   href="/reports/html/demo"
   target="_blank"
 >
-  <img
-    src="/report-overview-dark.webp"
+  <Screenshot
+    name="report-overview"
     alt={description}
-    decoding="async"
-    loading="lazy"
-    height="1520"
-    class="dark"
-    width="2400"
-  />
-  <img
-    src="/report-overview-light.webp"
-    alt={description}
-    decoding="async"
-    loading="lazy"
-    class="light"
-    height="1520"
-    width="2400"
   />
   <span class="action">
     {action}
@@ -47,26 +34,6 @@ let { description, action } = REPORT_PREVIEW
     margin-block: var(--space-l) 0;
     overflow: clip;
     text-decoration: none;
-  }
-
-  img {
-    display: block;
-    inline-size: 100%;
-    block-size: auto;
-  }
-
-  .dark {
-    display: none;
-
-    :global([data-theme='dark']) & {
-      display: block;
-    }
-  }
-
-  .light {
-    :global([data-theme='dark']) & {
-      display: none;
-    }
   }
 
   .action {

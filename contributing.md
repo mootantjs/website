@@ -44,8 +44,8 @@ website/
 ├── netlify/          # Edge function for Markdown negotiation
 ├── pages/            # Routes, Markdown endpoints and /.well-known
 ├── plugins/          # Remark, rehype and Astro plugins
-├── public/           # Static files, brand files and report screenshots
-├── scripts/          # Report screenshots and the sync of Mootant files
+├── public/           # Static files, brand files and screenshots
+├── scripts/          # Screenshots and the sync of Mootant files
 ├── styles/           # Additions of the site to the styles of @mootant/design
 └── utils/            # Helpers of pages and endpoints
 ```
@@ -62,7 +62,7 @@ The site documents the pinned release of Mootant, never unreleased code.
 | ------------------------------------------ | ----------------------------------------- |
 | Version badge and requirements             | `package.json` of the pinned `mootant`    |
 | Agent skill in `/.well-known/agent-skills` | `skills/mootant` of the pinned `mootant`  |
-| Demo report and report screenshots         | the pinned CLI run on `demo/`             |
+| Demo report and screenshots                | the pinned CLI run on `demo/`             |
 | `components/*.ansi`, `PRESET_STATS`        | output of the pinned CLI                  |
 | `content/community/*.md`                   | the release tag, by `pnpm sync:mootant`   |
 | Five helpers in `utils/`                   | copies, see [Shared Files](#shared-files) |
@@ -97,7 +97,8 @@ Then, in the same commit:
    `pnpm why oxc-parser`. If Mootant moved its range, run
    `pnpm add oxc-parser@<its range>`.
 2. Run `pnpm dedupe`, or the Packages check may fail.
-3. On a Mac, update the report screenshots with `pnpm screenshots`.
+3. On a Mac, update the screenshots of the report and the browser UI with
+   `pnpm screenshots`.
 4. Count the mutants of the demo with both presets and compare them with
    `PRESET_STATS` in `data/guide.ts`:
 

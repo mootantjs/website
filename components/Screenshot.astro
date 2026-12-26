@@ -1,0 +1,49 @@
+---
+interface Props {
+  name: string
+  alt: string
+}
+
+let { name, alt } = Astro.props
+---
+
+<img
+  src={`/${name}-dark.webp`}
+  decoding="async"
+  loading="lazy"
+  height="1520"
+  class="dark"
+  width="2400"
+  {alt}
+/>
+<img
+  src={`/${name}-light.webp`}
+  decoding="async"
+  loading="lazy"
+  class="light"
+  height="1520"
+  width="2400"
+  {alt}
+/>
+
+<style>
+  img {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+  }
+
+  .dark {
+    display: none;
+
+    :global([data-theme='dark']) & {
+      display: block;
+    }
+  }
+
+  .light {
+    :global([data-theme='dark']) & {
+      display: none;
+    }
+  }
+</style>

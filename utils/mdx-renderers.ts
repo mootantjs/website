@@ -9,7 +9,7 @@ import {
   MUTANT_MATRIX,
   RESULT_CACHE,
 } from '../data/introduction'
-import { REPORT_PREVIEW, PRESET_STATS } from '../data/guide'
+import { REPORT_PREVIEW, PRESET_STATS, UI_PREVIEW } from '../data/guide'
 import { SKILL_REPORT, AGENTS } from '../data/agent-skill'
 import { BRAND_TYPEFACES } from '../data/brand-typefaces'
 import { GITHUB_COMMENT } from '../data/github-comment'
@@ -255,6 +255,7 @@ export let mdxRenderers: Record<string, MdxRenderer | undefined> = {
     children.map((child, index) => `${index + 1}. ${child}`).join('\n'),
   MutantDiff: ({ props }) =>
     toCodeBlock(`- ${props['before']}\n+ ${props['after']}`, 'diff'),
+  UiPreview: () => `![${UI_PREVIEW.description}](/ui-files-light.webp)`,
   Badge: ({ props }) => `- **${props['title']}**: ${props['text']}`,
   kbd: ({ children }) => toInlineCode(children.join('')),
   summary: ({ children }) => `**${children.join('')}**`,

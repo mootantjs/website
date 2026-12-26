@@ -15,3 +15,11 @@ export const REPORT_PREVIEW = {
     'Overview page of the report of a sample shop: mutation score, mutants in its files and how many of them survived.',
   action: 'View the demo report',
 }
+
+/**
+ * Screenshot of the browser UI on its guide page.
+ */
+export const UI_PREVIEW = {
+  description:
+    'Files page of the browser UI after a run of a sample shop: Run buttons in the header and in the file list, survivors of each file and the code of one file with its mutants in place.',
+}
