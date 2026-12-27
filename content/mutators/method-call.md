@@ -1,14 +1,14 @@
 ---
 title: method-call
 description:
-  Swaps a method for its opposite, such as Math.max for Math.min, or removes a
-  call such as trim() or filter(). Tests catch these mutants with a value for
-  which the two versions differ, such as a text with spaces around it for
-  trim().
+  Swaps a method for its opposite, such as startsWith() for endsWith(), or
+  removes a call such as trim() or filter(). Tests catch these mutants with a
+  value for which the two versions differ, such as a text with spaces around it
+  for trim().
 shortDescription: Swaps a method for its opposite or removes a call like trim().
 example:
   before: 'Math.max(total, 0)'
-  after: 'Math.min(total, 0)'
+  after: 'total'
 keywords:
   - mutation testing
   - method call
@@ -20,10 +20,10 @@ keywords:
 ---
 
 This mutator swaps a method for its opposite, as if the code called the wrong
-one of a pair: `Math.max(total, 0)` becomes `Math.min(total, 0)`. It also
-removes a call such as `trim()` or `filter()`, as if the code forgot it:
-`input.trim()` becomes `input`. Tests catch such a mutant with a value for which
-the two versions differ, such as a total above 0 for `Math.max(total, 0)`.
+one of a pair: `Math.floor(price)` becomes `Math.ceil(price)`. It also removes a
+call such as `trim()` or `Math.max()`, as if the code forgot it:
+`Math.max(total, 0)` becomes `total`. Tests catch such a mutant with a value for
+which the two versions differ, such as a total below 0 for `Math.max(total, 0)`.
 
 ## Changes
 
@@ -32,13 +32,14 @@ method only on a value that may be a string, and an array method only on a value
 that may be an array. A value of unknown type may be either, such as a parameter
 in plain JavaScript or a value of a type imported from another file.
 
-Mootant swaps `max`, `min`, `floor` and `ceil` only on the global `Math`. With
-the [`anyReceiver`](#anyreceiver) option, on in `strict`, it changes the methods
-of both tables on any value.
+Mootant changes the methods of `Math` only on the global `Math`. With the
+[`anyReceiver`](#anyreceiver) option, on in `strict`, it changes string and
+array methods and swaps `max`, `min`, `floor` and `ceil` on any value.
 
 ### Swap the method
 
-Mootant swaps each method for the other one of its pair, in both directions:
+Mootant swaps each method for the other one of its pair, in both directions, and
+`Math.round` for `Math.floor`:
 
 | Code                        | Mutant                      |
 | --------------------------- | --------------------------- |
@@ -48,12 +49,14 @@ Mootant swaps each method for the other one of its pair, in both directions:
 | `name.trimStart()`          | `name.trimEnd()`            |
 | `sku.padStart(6, '0')`      | `sku.padEnd(6, '0')`        |
 | `items.every(isInStock)`    | `items.some(isInStock)`     |
-| `Math.max(total, 0)`        | `Math.min(total, 0)`        |
+| `Math.max(...prices)`       | `Math.min(...prices)`       |
 | `Math.floor(price)`         | `Math.ceil(price)`          |
 
 ### Remove the call
 
-Mootant replaces the call with the value it is called on:
+Mootant replaces the call with the value it is called on, and a call of `Math`
+with its argument. `Math.max` and `Math.min` with two arguments and no spread
+get a mutant for each:
 
 | Code                      | Mutant   |
 | ------------------------- | -------- |
@@ -68,6 +71,10 @@ Mootant replaces the call with the value it is called on:
 | `items.toSorted(byPrice)` | `items`  |
 | `orders.reverse()`        | `orders` |
 | `orders.toReversed()`     | `orders` |
+| `Math.abs(change)`        | `change` |
+| `Math.trunc(hours)`       | `hours`  |
+| `Math.max(total, 0)`      | `total`  |
+| `Math.max(total, 0)`      | `0`      |
 
 In an optional chain, the `?.` of a removed call moves to the next link:
 `value?.trim().length` becomes `value?.length`. At the end of the chain, it goes
@@ -114,7 +121,8 @@ Values that tell some other changes apart:
 
 - `startsWith` and `endsWith`: `'SHIP10'`, which has `'SHIP'` at one end only.
 - `every` and `some`: a list where some items pass the check and others don't.
-- `Math.max` and `Math.min`: arguments that differ, none of them `NaN`.
+- `Math.max` and `Math.min`: two cases, one on each side of the limit.
+- `Math.round`: a number with a fraction of at least one half, such as 2.5.
 - Case swaps: a text with cased letters, such as `'Sale'`, and an assertion on
   the whole result.
 - A removed call: a value that the call changes, such as `' 42 '` for `trim()`.
@@ -138,7 +146,7 @@ it:
 
 ```ts
 // mootant-ignore-next-line method-call: only the speed depends on it
-let workers = Math.max(cores - 1, 1)
+let workers = Math.min(cores, 8)
 ```
 
 Your setting for this mutator replaces the one from `strict`: with `strict`,
