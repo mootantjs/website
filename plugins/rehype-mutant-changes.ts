@@ -36,7 +36,9 @@ export let rehypeMutantChanges: RehypePlugin = () => tree => {
 
 /**
  * Marks the rows of a table that has Code and Mutant columns. When a row has
- * several mutants, its code marks what the first one changes.
+ * several mutants, its code marks what the first one changes. Code next to an
+ * arrow in the Mutant column belongs to a pair of its own, not to the code of
+ * the row, so `markChanges` marks it.
  *
  * @param table - Table to mark.
  * @param titles - Titles of its columns.
@@ -56,8 +58,12 @@ function markTable(table: HastNode, titles: string[]): void {
       continue
     }
     let original = getText(code)
-    let mutants = getElements(cells[mutantColumn]).filter(child =>
-      isPlainCode(child),
+    let content = cells[mutantColumn]?.children ?? []
+    let mutants = content.filter(
+      (child, position) =>
+        isPlainCode(child) &&
+        !isArrow(content[position - 1]) &&
+        !isArrow(content[position + 1]),
     )
     for (let [index, mutant] of mutants.entries()) {
       let range = getChangedRange(original, getText(mutant))
@@ -88,12 +94,10 @@ function markChanges(node: HastNode): void {
   }
   let children = node.children ?? []
   for (let [index, child] of children.entries()) {
-    let arrow = children[index + 1]
     let after = children[index + 2]
     if (
       after &&
-      arrow?.type === 'text' &&
-      arrow.value?.trim() === '→' &&
+      isArrow(children[index + 1]) &&
       isPlainCode(child) &&
       isPlainCode(after)
     ) {
@@ -205,6 +209,17 @@ function getMark(side: Side, children: HastNode[]): HastNode {
 function isPlainCode(node: HastNode): boolean {
   let [first, second] = node.children ?? []
   return node.tagName === 'code' && first?.type === 'text' && !second
+}
+
+/**
+ * Tells whether a node is the arrow between a code and its mutant, as in `a +
+ * b` → `a - b`.
+ *
+ * @param node - Node to check, if there is one.
+ * @returns True for a text with nothing but an arrow.
+ */
+function isArrow(node: undefined | HastNode): boolean {
+  return node?.type === 'text' && node.value?.trim() === '→'
 }
 
 /**
