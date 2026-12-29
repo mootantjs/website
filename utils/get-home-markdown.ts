@@ -67,9 +67,11 @@ export function getHomeMarkdown(sections: MarkdownSection[]): string {
       .map(({ title, text }) => `- ${title}: ${toInlineCode(text)}`)
       .join('\n'),
     `## ${COMPATIBILITY.demo.title}`,
-    COMPATIBILITY.demo.description,
-    COMPATIBILITY.demo.tip,
-    '[View Demo](/reports/html/demo)',
+    COMPATIBILITY.demo.text,
+    `[${COMPATIBILITY.demo.action}](/reports/html/demo)`,
+    `## ${COMPATIBILITY.plugins.title}`,
+    COMPATIBILITY.plugins.text,
+    `[${COMPATIBILITY.plugins.action}](/plugins/overview.md)`,
     '## Documentation',
     ...sections.map(
       ({ pages, title }) =>

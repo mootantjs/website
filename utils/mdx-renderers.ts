@@ -21,6 +21,7 @@ import { PLUGIN_IDS } from '../data/plugin-ids'
 import { toInlineCode } from './to-inline-code'
 import { getNodeTree } from './get-node-tree'
 import { toCodeBlock } from './to-code-block'
+import { PLUGINS } from '../data/plugins'
 import { toTable } from './to-table'
 
 /**
@@ -219,6 +220,11 @@ export let mdxRenderers: Record<string, MdxRenderer | undefined> = {
         toInlineCode(oklch),
       ]),
     ),
+  PluginCards: () =>
+    PLUGINS.map(
+      ({ package: name, description, github, title, site }) =>
+        `- [${title}](${site}), ${toInlineCode(name)}: ${description} [GitHub](${github})`,
+    ).join('\n'),
   BrandLogos: ({ props: { kind } }) =>
     ['light', 'dark']
       .map(

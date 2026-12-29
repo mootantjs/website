@@ -1,7 +1,7 @@
 /**
  * Ids that a plugin's parts get under a namespace, for the ids table of the
- * plugins page: the namespace, the name the configuration imports the plugin
- * as, and each part with the places where its id is used.
+ * page on writing a plugin: the namespace, the name the configuration imports
+ * the plugin as, and each part with the places where its id is used.
  */
 export const PLUGIN_IDS = {
   parts: [

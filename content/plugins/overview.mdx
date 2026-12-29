@@ -1,0 +1,94 @@
+---
+title: Plugins overview
+description:
+  Find mistakes specific to React, dates and Zod schemas with the official
+  plugins, add a plugin to your configuration and see the ids Mootant gives it.
+keywords:
+  - mutation testing
+  - plugins
+  - react
+  - dates
+  - zod
+  - presets
+  - configuration
+---
+
+import PluginCards from '../../components/PluginCards.astro'
+import Cards from '@mootant/design/components/Cards.astro'
+import IconPuzzle from '@mootant/design/icons/puzzle.svg'
+import Card from '../../components/Card.astro'
+import IconDna from '@mootant/design/icons/dna.svg'
+
+A plugin adds mutators, presets and skip rules to Mootant. **Install it, import
+it in the configuration and add its preset.**
+
+## Official plugins
+
+The [built-in mutators](/mutators) work on any JavaScript and TypeScript. These
+plugins add mutators for one library or subject. Each has a site with a page for
+every mutator:
+
+<PluginCards />
+
+## Add a plugin
+
+Install the plugin next to Mootant:
+
+```sh
+npm install --save-dev @mootant/plugin-react
+```
+
+Import it in `mootant.config.ts` and put it in `plugins` under a namespace in
+kebab case. Then add its preset to `extends` after Mootant's own:
+
+```ts
+import { react } from '@mootant/plugin-react'
+import { defineConfig } from 'mootant'
+
+export default defineConfig({
+  extends: ['recommended', 'react/recommended'],
+  plugins: { react },
+})
+```
+
+The mutators of a plugin run only when a preset or `mutators` turns them on. The
+site of the plugin lists its presets and mutators.
+
+A JSON configuration can't add plugins, since a plugin has to be imported.
+
+## Ids
+
+The key in `plugins` is the namespace. Each mutator, preset and skip rule of a
+plugin gets an id: the namespace, a slash and its name in the plugin, such as
+`react/recommended`. Use the full id in
+[`mutators`](/guide/configuration#mutators),
+[`extends`](/guide/configuration#presets) and
+[ignore comments](/mutators#ignore-mutants).
+
+If an id names a namespace that is not in `plugins`, Mootant stops and says so:
+
+```text
+Error: Unknown preset "react/recommended". No plugin is registered as "react". Available presets: recommended, strict.
+```
+
+## Make your own
+
+A plugin can also be a file of your project, so you can add a mutator without
+publishing a package:
+
+<Cards>
+  <Card
+    href="/plugins/write-a-plugin"
+    icon={IconPuzzle}
+    title="Write a plugin"
+  >
+    Put mutators, presets and skip rules together and publish them as a package.
+  </Card>
+  <Card
+    href="/plugins/custom-mutators"
+    icon={IconDna}
+    title="Custom mutators"
+  >
+    Write a mutator for a mistake that the built-in mutators don't make.
+  </Card>
+</Cards>

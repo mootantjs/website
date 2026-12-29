@@ -52,19 +52,19 @@ interface MarkdownPage {
 }
 
 /**
- * MDX page of the `guide`, `reports` or `advanced` collection with its address.
+ * MDX page of the `guide`, `plugins` or `reports` collection with its address.
  */
 interface GuideEntry {
   /**
    * Entry of the collection.
    */
   entry:
-    | CollectionEntry<'advanced'>
+    | CollectionEntry<'plugins'>
     | CollectionEntry<'reports'>
     | CollectionEntry<'guide'>
 
   /**
-   * Address of the page, such as `/advanced/plugins`.
+   * Address of the page, such as `/plugins/overview`.
    */
   url: string
 }
@@ -85,7 +85,6 @@ let files: Record<string, undefined | string> = {
   [communityPages.branding.url]: 'content/community/branding.mdx',
   '/agent-skill': 'content/agent-skill.mdx',
   '/community': 'content/community.mdx',
-  '/advanced': 'content/advanced.mdx',
   '/mutators': 'content/mutators.mdx',
   '/reports': 'content/reports.mdx',
 }
@@ -103,12 +102,12 @@ export async function getMarkdownSections(): Promise<MarkdownSection[]> {
       url: `/guide/${entry.id}`,
       entry,
     })),
-    ...(await getCollection('reports')).map(entry => ({
-      url: `/reports/${entry.id}`,
+    ...(await getCollection('plugins')).map(entry => ({
+      url: `/plugins/${entry.id}`,
       entry,
     })),
-    ...(await getCollection('advanced')).map(entry => ({
-      url: `/advanced/${entry.id}`,
+    ...(await getCollection('reports')).map(entry => ({
+      url: `/reports/${entry.id}`,
       entry,
     })),
   ]
@@ -159,7 +158,7 @@ async function getFilePage(file: string, url: string): Promise<MarkdownPage> {
  * Finds the source of a page of the sidebar and describes the page.
  *
  * @param url - Address from the sidebar.
- * @param guides - Entries of the guide, reports and advanced collections with
+ * @param guides - Entries of the guide, plugins and reports collections with
  *   their addresses.
  * @param mutators - Entries of the mutators collection.
  * @returns Page with its Markdown.
@@ -214,7 +213,7 @@ function getMutatorPage(
 }
 
 /**
- * Describes an MDX entry of the `guide`, `reports` or `advanced` collection.
+ * Describes an MDX entry of the `guide`, `plugins` or `reports` collection.
  *
  * @param entry - Guide page from the collection.
  * @param url - Address of the page.

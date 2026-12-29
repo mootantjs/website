@@ -25,9 +25,9 @@ let reports = defineCollection({
   schema: pageSchema,
 })
 
-let advanced = defineCollection({
+let plugins = defineCollection({
   loader: glob({
-    base: path.join(import.meta.dirname, 'content', 'advanced'),
+    base: path.join(import.meta.dirname, 'content', 'plugins'),
     pattern: '**/*.mdx',
   }),
   schema: pageSchema,
@@ -51,8 +51,8 @@ let mutators = defineCollection({
 })
 
 export let collections = {
-  advanced,
   mutators,
+  plugins,
   reports,
   guide,
 }

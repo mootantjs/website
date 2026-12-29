@@ -1,2 +1,9 @@
 https://mootant.netlify.app/* https://mootant.org/:splat 301!
 /guide /guide/introduction 301
+/plugins /plugins/overview 301
+/advanced /reports 301
+/advanced.md /reports.md 301
+/advanced/plugins /plugins/overview 301
+/advanced/plugins.md /plugins/overview.md 301
+/advanced/custom-mutators /plugins/custom-mutators 301
+/advanced/custom-mutators.md /plugins/custom-mutators.md 301

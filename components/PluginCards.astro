@@ -1,0 +1,70 @@
+---
+import Badge from '@mootant/design/components/Badge.astro'
+import Cards from '@mootant/design/components/Cards.astro'
+import IconGithub from '@mootant/design/icons/github.svg'
+import IconGlobe from '@mootant/design/icons/globe.svg'
+
+import { PLUGINS } from '../data/plugins'
+import Card from './Card.astro'
+---
+
+<Cards>
+  {PLUGINS.map(plugin => (
+    <Card
+      title={plugin.title}
+      icon={plugin.icon}
+    >
+      <p>{plugin.description}</p>
+      <code class="package">{plugin.package}</code>
+      <ul class="links">
+        <li class="item">
+          <Badge
+            data-track={`${plugin.title.toLowerCase()} plugin: website opened`}
+            aria-label={`Website of the ${plugin.title} plugin`}
+            href={plugin.site}
+            icon={IconGlobe}
+            color="primary"
+            target="_blank"
+            font="base"
+          >
+            Website
+          </Badge>
+        </li>
+        <li class="item">
+          <Badge
+            data-track={`${plugin.title.toLowerCase()} plugin: github opened`}
+            aria-label={`GitHub repository of the ${plugin.title} plugin`}
+            href={plugin.github}
+            icon={IconGithub}
+            color="primary"
+            target="_blank"
+            font="base"
+          >
+            GitHub
+          </Badge>
+        </li>
+      </ul>
+    </Card>
+  ))}
+</Cards>
+
+<style>
+  .package {
+    align-self: start;
+    margin-block-start: var(--space-2xs);
+  }
+
+  .links {
+    display: flex;
+    flex-flow: row wrap;
+    gap: var(--space-xs);
+    padding-inline-start: 0;
+    margin-block: var(--space-s) 0;
+    list-style-type: '';
+  }
+
+  .item {
+    display: grid;
+    margin-block: 0;
+  }
+</style>

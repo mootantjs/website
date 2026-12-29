@@ -105,8 +105,13 @@ Each mutant ends with one status:
 | `CompileError` | Tests reached the mutant and passed, but it does not [type-check](/guide/configuration#typecheck) | Excluded                |
 | `Error`        | Mootant could not determine whether the mutant was detected                                       | Excluded; fails the run |
 
-A few verdicts can be wrong, such as the `Timeout` of a mutant that only slows
-the tests down. [Advanced](/advanced#where-verdicts-can-be-wrong) lists when.
+Mootant confirms a failure before it counts as a kill. It runs the test file
+again, and a third time if that run fails differently. If a rerun passes, the
+failure does not count, and
+[`unconfirmed-kill`](/reports/diagnostics#unconfirmed-kill) names it.
+[`timeout`](/guide/configuration#timeout) and
+[`hitLimit`](/guide/configuration#hitlimit) explain the retry of a mutant that
+exceeds a limit.
 
 ## Score
 
@@ -120,3 +125,34 @@ The covered score leaves `NoCoverage` out, so it rates only the code that tests
 reach. Both are rounded to two decimal places. The
 [threshold](/guide/configuration#threshold) applies to the mutation score: below
 it, a run [exits with code 1](/guide/cli#mutation-score-and-exit-code).
+
+## Where verdicts can be wrong
+
+By default, a mutant gets the verdict that a plain run of its tests with the
+mutant written in would give, except in these cases:
+
+- A mutant that only slows the tests down, or runs mutated code far more often,
+  such as by turning off a cache, can exceed the raised time or hit limit. It
+  counts as detected, though the tests would pass without the limit.
+- A flaky test can kill a mutant by chance. Mootant warns about tests that
+  behave differently without mutants with
+  [`unrepeatable-test`](/reports/diagnostics#test-runner).
+- A mutant whose change makes a test fail only in some runs, such as one that
+  changes timing, can survive, since a failure must repeat to kill. This lowers
+  the score. [`unconfirmed-kill`](/reports/diagnostics#unconfirmed-kill) names
+  each failure that did not repeat.
+- `CompileError` follows the `tsconfig.json` in the project root, even if the
+  project builds the file with other compiler options.
+- [Compatibility](/guide/compatibility) lists what each test runner can hide,
+  such as child processes, which run the original code.
+
+Settings that speed up a run introduce additional risks:
+
+- [Fast mode](/guide/configuration#fast) tries many mutants in one test run, and
+  state left by an earlier try can fail a test, so a kill may be false. Its
+  survivors still run isolated.
+- [Parallel units](/guide/configuration#parallelunits) run a test file for
+  several mutants at once. Tests that share a file, port or database can disturb
+  each other.
+- [Incremental runs](/guide/configuration#incremental) reuse verdicts after
+  changes elsewhere, so a verdict may be stale.

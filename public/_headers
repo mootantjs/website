@@ -14,12 +14,6 @@
 /404
   Vary: Accept
 
-/advanced
-  Vary: Accept
-
-/advanced/*
-  Vary: Accept
-
 /agent-skill
   Vary: Accept
 
@@ -38,6 +32,9 @@
 /mutators/*
   Vary: Accept
 
+/plugins/*
+  Vary: Accept
+
 /reports
   Vary: Accept
 
@@ -47,9 +44,6 @@
 /*.md
   X-Robots-Tag: noindex
 
-/advanced/*.md
-  X-Robots-Tag: noindex
-
 /community/*.md
   X-Robots-Tag: noindex
 
@@ -57,6 +51,9 @@
   X-Robots-Tag: noindex
 
 /mutators/*.md
+  X-Robots-Tag: noindex
+
+/plugins/*.md
   X-Robots-Tag: noindex
 
 /reports/*.md

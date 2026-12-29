@@ -151,18 +151,16 @@ export const SKILL = {
 }
 
 /**
- * What Mootant works with, and the demo report next to it.
+ * What Mootant works with, and the demo report and the plugins next to it.
  */
 export const COMPATIBILITY = {
-  demo: {
-    description:
-      'The report of a small sample shop: scores, every mutant in its code and what each test reaches.',
-
-    /**
-     * How to get the same report. Backticks mark code.
-     */
-    tip: 'Add `--html` to a run to write the same report for your project.',
-    title: 'See what survives',
+  /**
+   * Plugins, without names, since their overview lists them.
+   */
+  plugins: {
+    text: 'Add mutators made for your libraries and find test gaps the built-in ones miss.',
+    title: 'Extend with plugins',
+    action: 'Browse Plugins',
   },
   /**
    * Extensions of the files Mootant mutates: JavaScript, then TypeScript in the
@@ -180,6 +178,14 @@ export const COMPATIBILITY = {
     '.vue',
     '.svelte',
   ],
+  /**
+   * Demo report, with how to get one like it. Backticks mark code.
+   */
+  demo: {
+    text: 'Add `--html` to a run to get a report like this.',
+    title: 'See what survives',
+    action: 'View Demo',
+  },
   title: 'Works with your stack',
   runners: RUNNERS,
 }

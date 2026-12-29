@@ -61,6 +61,24 @@ export let pages: Section[] = [
   {
     links: [
       {
+        href: '/plugins/overview',
+        title: 'Overview',
+      },
+      {
+        href: '/plugins/write-a-plugin',
+        title: 'Write a plugin',
+      },
+      {
+        href: '/plugins/custom-mutators',
+        title: 'Custom mutators',
+      },
+    ],
+    href: '/plugins/overview',
+    title: 'Plugins',
+  },
+  {
+    links: [
+      {
         href: '/reports/html',
         title: 'HTML report',
       },
@@ -88,20 +106,6 @@ export let pages: Section[] = [
     title: 'Agent skill',
     href: '/agent-skill',
     links: [],
-  },
-  {
-    links: [
-      {
-        href: '/advanced/plugins',
-        title: 'Plugins',
-      },
-      {
-        href: '/advanced/custom-mutators',
-        title: 'Custom mutators',
-      },
-    ],
-    title: 'Advanced',
-    href: '/advanced',
   },
   {
     links: [

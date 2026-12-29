@@ -10,7 +10,6 @@ import { frontmatter as changelogPage } from '../content/community/changelog.md'
 import { frontmatter as brandingPage } from '../content/community/branding.mdx'
 import { frontmatter as agentSkillPage } from '../content/agent-skill.mdx'
 import { frontmatter as communityPage } from '../content/community.mdx'
-import { frontmatter as advancedPage } from '../content/advanced.mdx'
 import { frontmatter as mutatorsPage } from '../content/mutators.mdx'
 import { frontmatter as reportsPage } from '../content/reports.mdx'
 import { communityPages } from '../utils/community-pages'
@@ -26,21 +25,20 @@ export const GET: APIRoute = async () => {
   let guides = await getCollection('guide')
   let reports = await getCollection('reports')
   let mutators = await getCollection('mutators')
-  let advanced = await getCollection('advanced')
+  let plugins = await getCollection('plugins')
   let documents = await Promise.all([
     ...guides.map(guide => getEntryDocuments(guide, `/guide/${guide.id}`)),
     ...reports.map(page => getEntryDocuments(page, `/reports/${page.id}`)),
     ...mutators.map(mutator =>
       getEntryDocuments(mutator, `/mutators/${mutator.id}`),
     ),
-    ...advanced.map(page => getEntryDocuments(page, `/advanced/${page.id}`)),
+    ...plugins.map(page => getEntryDocuments(page, `/plugins/${page.id}`)),
   ])
   return Response.json([
     ...documents.flat(),
     ...getPageDocuments(mutatorsPage, '/mutators'),
     ...getPageDocuments(reportsPage, '/reports'),
     ...getPageDocuments(agentSkillPage, '/agent-skill'),
-    ...getPageDocuments(advancedPage, '/advanced'),
     ...getPageDocuments(communityPage, '/community'),
     ...getSearchDocuments(
       brandingPage['searchSections'] as SearchSection[],
@@ -61,17 +59,17 @@ export const GET: APIRoute = async () => {
 }
 
 /**
- * Turns the sections of a guide, report, mutator or Advanced page into search
+ * Turns the sections of a guide, report, mutator or plugins page into search
  * documents.
  *
- * @param entry - Guide, report, mutator or Advanced page.
+ * @param entry - Guide, report, mutator or plugins page.
  * @param url - Address of the page.
  * @returns Search documents of the page, in its order.
  */
 async function getEntryDocuments(
   entry:
-    | CollectionEntry<'advanced'>
     | CollectionEntry<'mutators'>
+    | CollectionEntry<'plugins'>
     | CollectionEntry<'reports'>
     | CollectionEntry<'guide'>,
   url: string,

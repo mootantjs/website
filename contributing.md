@@ -35,7 +35,7 @@ The dev server does not watch `node_modules`. Restart it after updating Mootant.
 ```
 website/
 ├── components/       # Astro components and captured CLI output (*.ansi)
-├── content/          # Pages: guide, reports, advanced, mutators, community
+├── content/          # Pages: guide, mutators, plugins, reports, community
 │   └── community/    # changelog.md and contributing.md copied from Mootant
 ├── data/             # Numbers and texts shared by pages
 ├── demo/             # Sample shop of the demo report and the screenshots
@@ -193,9 +193,13 @@ messages locally, enable the hook with `pnpm exec simple-git-hooks`.
 The README, the agent skill and the HTML report of Mootant link to these pages:
 `/agent-skill`, `/guide/cli#shared-options`, `/guide/compatibility`,
 `/mutators`, `/mutators/<id>`, `/reports/html`, `/reports/html/demo`, and the
-images `/report-overview-light.webp` and `/report-overview-dark.webp`. The site
-has no redirects, so change the links in mootantjs/mootant before moving one of
-these.
+images `/report-overview-light.webp` and `/report-overview-dark.webp`. The
+readmes, contributing guides and sites of the official plugins link to
+`/plugins/overview` and `/plugins/custom-mutators`.
+
+Published packages keep their links, so when you move one of these pages, add a
+redirect from its old address and from its Markdown version to
+`public/_redirects`.
 
 ## License
 

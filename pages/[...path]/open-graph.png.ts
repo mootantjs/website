@@ -4,7 +4,6 @@ import type { OpenGraphCard } from '../../utils/render-open-graph'
 
 import { frontmatter as agentSkillPage } from '../../content/agent-skill.mdx'
 import { frontmatter as communityPage } from '../../content/community.mdx'
-import { frontmatter as advancedPage } from '../../content/advanced.mdx'
 import { frontmatter as mutatorsPage } from '../../content/mutators.mdx'
 import { frontmatter as reportsPage } from '../../content/reports.mdx'
 import { renderOpenGraph } from '../../utils/render-open-graph'
@@ -20,7 +19,7 @@ interface Path {
 /**
  * Lists the Open Graph images of the docs, one next to each page: the home page
  * with the title and the slogan of its hero, then the guide, Reports, the agent
- * skill page, Mutators, Advanced and Community, each section page before its
+ * skill page, Mutators, Plugins and Community, each section page before its
  * pages.
  *
  * @returns Path and text of each image.
@@ -29,7 +28,7 @@ export async function getStaticPaths(): Promise<Path[]> {
   let guides = await getCollection('guide')
   let reports = await getCollection('reports')
   let mutators = await getCollection('mutators')
-  let advanced = await getCollection('advanced')
+  let plugins = await getCollection('plugins')
   return [
     {
       props: {
@@ -74,15 +73,14 @@ export async function getStaticPaths(): Promise<Path[]> {
         path: `mutators/${id}`,
       },
     })),
-    getPageImage('advanced', advancedPage),
-    ...advanced.map(({ data, id }) => ({
+    ...plugins.map(({ data, id }) => ({
       props: {
         description: data.description,
-        label: 'Advanced',
         title: data.title,
+        label: 'Plugins',
       },
       params: {
-        path: `advanced/${id}`,
+        path: `plugins/${id}`,
       },
     })),
     getPageImage('community', communityPage),
