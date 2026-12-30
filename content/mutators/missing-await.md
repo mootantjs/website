@@ -39,8 +39,8 @@ Mootant leaves alone an `await` whose promise the caller also awaits, such as in
 `return cart`; see [Skipped changes](#skipped-changes).
 
 It keeps the mutant where the `await` affects error handling or cleanup: in a
-`try` block, in a `catch` block followed by `finally`, and after a `using` or
-`await using` declaration.
+`try` block, in a `catch` block followed by `finally`, after a `using` or
+`await using` declaration, and in a `for...of` loop.
 
 It never removes the `await` of `for await` or `await using`.
 
