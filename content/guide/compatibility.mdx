@@ -169,7 +169,8 @@ of a test file. This prevents process state from leaking between runs, but is
 slower. Global setup and files on disk remain shared.
 
 If workers use too much memory, lower `--concurrency` to run fewer at once.
-`--fast` and `--parallel-units` have no effect with Jest.
+`--fast` has no effect with Jest, and `--parallel-units` has none without
+`freshWorkers`.
 
 ### Mutation limits
 

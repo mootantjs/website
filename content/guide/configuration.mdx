@@ -346,8 +346,8 @@ by default. `--fast` and `--no-fast` set it for one run.
 ### `parallelUnits`
 
 Runs a test file for several mutants at once. This speeds up runs where a few
-test files cover most mutants. It works with every runner but Jest, where it
-changes nothing. `false` by default. `--parallel-units` and
+test files cover most mutants. With Jest it needs [`freshWorkers`](#runner) and
+changes nothing without it. `false` by default. `--parallel-units` and
 `--no-parallel-units` set it for one run.
 
 Turn it on only if a test file can safely run twice at once: its tests use no

@@ -156,12 +156,12 @@ Both `run` and `list` use these fields, in either format:
 
 A run also has:
 
-| Field           | Meaning                                                                                                           |
-| --------------- | ----------------------------------------------------------------------------------------------------------------- |
-| `listed`        | `"actionable"` by default, or `"all"` with `--all`                                                                |
-| `runner`        | Name of the test runner adapter                                                                                   |
-| `mode`          | `"isolated"` or `"fast"`; see [fast mode](/guide/configuration#fast)                                              |
-| `parallelUnits` | `true` when any runner other than Jest ran [parallel units](/guide/configuration#parallelunits); absent otherwise |
+| Field           | Meaning                                                                                        |
+| --------------- | ---------------------------------------------------------------------------------------------- |
+| `listed`        | `"actionable"` by default, or `"all"` with `--all`                                             |
+| `runner`        | Name of the test runner adapter                                                                |
+| `mode`          | `"isolated"` or `"fast"`; see [fast mode](/guide/configuration#fast)                           |
+| `parallelUnits` | `true` when the run had [parallel units](/guide/configuration#parallelunits); absent otherwise |
 
 The full run report adds `runnerVersion`, the `files` array and the `mutators`
 array. A file has `file`, `parsed` and `mutants`. A mutator has `id`,
