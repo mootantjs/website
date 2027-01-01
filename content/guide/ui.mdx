@@ -34,10 +34,10 @@ the paths, as `mootant list` shows them, test files and Astro components too. A
 run leaves those files out, and they leave the list.
 
 `--ui` works with `run` and the text report only, so not with `--json`, another
-`--format` or `--sarif`. The other options of the command, such as `--threshold`
-or `--preset`, apply to every run. If Mootant cannot list the mutants, such as
-with a broken configuration, it prints the error and exits with code 1 without
-starting the server.
+`--format` or `--report`. The other options of the command, such as
+`--threshold` or `--preset`, apply to every run. If Mootant cannot list the
+mutants, such as with a broken configuration, it prints the error and exits with
+code 1 without starting the server.
 
 <UiPreview />
 
@@ -77,11 +77,9 @@ replaces the results of what it ran, and the rest stay. Run in the header
 replaces them all, or only the mutants that `--mutant` names in the command. The
 threshold shows once a run has ended with its results.
 
-`--ui` writes no HTML report on its own. With `--html` or
-[`run.html`](/guide/configuration#html), a run writes the report of that run
-alone, not the results the page shows: after Run next to one file, the report
-file holds that file. Re-check writes a report only with `--html`, as a re-check
-in the terminal does.
+`--ui` writes no report files, not even those of
+[`run.report`](/guide/configuration#report), so a run of one file never replaces
+the report of the whole project.
 
 ## End the session
 

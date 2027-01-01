@@ -15,8 +15,8 @@ import GithubComment from '../../components/GithubComment.astro'
 
 **On GitHub Actions, `--format github` marks the mutants to act on in the
 changed lines of a pull request and lists them in the job summary.** It also
-prints the terminal report and exits with the same code. `--sarif` writes the
-same mutants for code scanning.
+prints the terminal report and exits with the same code. `--report` with a
+`.sarif` file writes the same mutants for code scanning.
 
 <GithubComment />
 
@@ -109,8 +109,8 @@ step with its own value. The summary stays within the size limit of a comment.
 
 ## Upload to code scanning
 
-Add `--sarif` to write the mutants to act on as a SARIF file, and upload it to
-see them as code scanning alerts:
+Add `--report` with a `.sarif` file to write the mutants to act on, and upload
+it to see them as code scanning alerts:
 
 ```yaml
 on:
@@ -126,7 +126,7 @@ jobs:
       security-events: write
     steps:
       # Checkout, Node.js and npm ci as above
-      - run: npx mootant run src --sarif "$RUNNER_TEMP/mootant.sarif"
+      - run: npx mootant run src --report "$RUNNER_TEMP/mootant.sarif"
       - if: ${{ !cancelled() }}
         uses: github/codeql-action/upload-sarif@v4
         with:

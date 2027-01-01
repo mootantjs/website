@@ -23,12 +23,12 @@ import Card from '../components/Card.astro'
 import IconCode from '@mootant/design/icons/code.svg'
 
 After testing the mutants, **Mootant prints a report in the terminal. Add
-`--html` to save an HTML page, `--json` to print JSON, `--format agent` to print
-compact lines for AI agents or `--format github` to mark a pull request on
-GitHub Actions.** All of them give the same verdicts and score. If tests fail
-without mutants, Mootant stops without a report. See
-[JSON report](/reports/json#save-the-report) for other early failures and exit
-codes.
+`--json` to print JSON, `--format agent` to print compact lines for AI agents or
+`--format github` to mark a pull request on GitHub Actions. Add
+`--report mootant.html` to save an HTML page as well.** All of them give the
+same verdicts and score. If tests fail without mutants, Mootant stops without a
+report. See [JSON report](/reports/json#save-the-report) for other early
+failures and exit codes.
 
 <Cards>
   <Card

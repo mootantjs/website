@@ -163,6 +163,14 @@ export const COMPATIBILITY = {
     action: 'Browse Plugins',
   },
   /**
+   * Demo report, with how to get one like it. Backticks mark code.
+   */
+  demo: {
+    text: 'Add `--report mootant.html` to a run to get a report like this.',
+    title: 'See what survives',
+    action: 'View Demo',
+  },
+  /**
    * Extensions of the files Mootant mutates: JavaScript, then TypeScript in the
    * same order, then Vue and Svelte components.
    */
@@ -178,14 +186,6 @@ export const COMPATIBILITY = {
     '.vue',
     '.svelte',
   ],
-  /**
-   * Demo report, with how to get one like it. Backticks mark code.
-   */
-  demo: {
-    text: 'Add `--html` to a run to get a report like this.',
-    title: 'See what survives',
-    action: 'View Demo',
-  },
   title: 'Works with your stack',
   runners: RUNNERS,
 }

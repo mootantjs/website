@@ -17,28 +17,28 @@ changes and commands to re-check them.
 
 ## Save the report
 
-Redirect the output of `--json` to a file:
+Add `--report` with a `.json` file to save every mutant in full detail. The
+command still prints its usual report:
 
 ```sh
-npx mootant run src --json > mutation.json
+npx mootant run src --report mootant.json
 ```
 
-`--json` is short for `--format json`. AI agents can read the same mutants in
-fewer tokens in the [agent report](/reports/agent).
+To print JSON instead, use `--json`, short for `--format json`. AI agents can
+read the same mutants in fewer tokens in the [agent report](/reports/agent).
 
-Mootant writes one JSON object to stdout when the run finishes. Progress and
-test output go to stderr, so they do not enter the file. The examples below are
-formatted for reading; the command writes JSON on one line.
+Mootant writes one JSON object when the run finishes. With `--json`, progress
+and test output go to stderr, so stdout holds only the report. The examples
+below are formatted for reading; the command writes JSON on one line.
 
 A run with errors or a score below its threshold still writes its report and
 exits with code 1. A failure before the report, such as tests failing without
-mutants, prints the error to stderr and writes no JSON. Check the exit code and
-whether the file contains a report before parsing it. An interrupted run writes
-no report either; see [exit codes](/guide/cli#mutation-score-and-exit-code).
+mutants, prints the error to stderr and writes no JSON, so a file of an earlier
+run stays as it was. An interrupted run writes no report either; see
+[exit codes](/guide/cli#mutation-score-and-exit-code).
 
-With `--html`, the same run also writes an [HTML report](/reports/html). If that
-file cannot be written, the command exits with code 1 even when the JSON
-report's `summary.passed` is `true`.
+If a file of `--report` cannot be written, the command exits with code 1 even
+when `summary.passed` is `true`.
 
 ## Choose the detail
 
@@ -54,11 +54,8 @@ changes the counts or score in `summary`, which describe every mutant selected
 for the run. With `--since` or `--mutant`, that selection can be smaller than
 the project.
 
-To save the full report of every mutant:
-
-```sh
-npx mootant run src --json --verbose --all > mutation.json
-```
+A `.json` file of `--report` is always the last one, whatever the command
+prints.
 
 The download button of the [HTML report](/reports/html) saves this full format
 with every mutant, plus a `skipped` array of changes Mootant left out.

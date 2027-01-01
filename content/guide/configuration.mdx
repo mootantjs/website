@@ -309,7 +309,7 @@ export default defineConfig({
 | [`cache`](#cache)                 | `true`                                                                      | `--cache`, `--no-cache`                   |
 | [`incremental`](#incremental)     | `false`                                                                     | `--incremental`, `--no-incremental`       |
 | [`typecheck`](#typecheck)         | `true`                                                                      | `--typecheck`, `--no-typecheck`           |
-| [`html`](#html)                   | No report                                                                   | `--html`, `--no-html`                     |
+| [`report`](#report)               | None                                                                        | `--report`, `--no-report`                 |
 | [`runner`](#runner)               | Detected                                                                    | None                                      |
 | [`timeout`](#timeout)             | `{ factor: 3, constant: 250 }`                                              | None                                      |
 | [`hitLimit`](#hitlimit)           | `{ factor: 100, floor: 100000 }`                                            | None                                      |
@@ -522,14 +522,18 @@ files that have type errors as they are stay unchecked. The check needs a
 one, or when `tsconfig.json` has an error, the run warns with
 [`typecheck-skipped`](/reports/diagnostics#type-check).
 
-### `html`
+### `report`
 
-Whether to write the [HTML report](/reports/html) after the run: `true` writes
-it to `.mootant/report.html` in the root of the project, a path writes it there,
-relative to the root. No report by default. `--html` asks for it for one run,
-and `--no-html` skips it. A run of single mutants with `--mutant` writes a
-report only with `--html`, so a re-check keeps the report of the whole run. With
-[`--ui`](/guide/ui), a report file holds only the run that wrote it.
+Report files to write after each run: a path or a list of paths, relative to the
+root of the project. The extension picks the format: `.html` for an
+[HTML report](/reports/html), `.json` for a [JSON report](/reports/json) or
+`.sarif` for [GitHub code scanning](/reports/github#upload-to-code-scanning).
+None by default.
+
+`--report` replaces these files for one run, and `--no-report` skips them, such
+as to keep the reports of the whole project in a run with `--since`. A run of
+single mutants with `--mutant` writes only the files of `--report`. Runs of
+[`--ui`](/guide/ui) write none.
 
 ### `runner`
 

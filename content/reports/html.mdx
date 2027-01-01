@@ -29,31 +29,31 @@ also works as a build artifact.
 
 ## Write the report
 
-Add `--html` to a run:
+Add `--report` with an `.html` file to a run:
 
 ```sh
-npx mootant run src --html
+npx mootant run src --report mootant.html
 ```
 
-The report goes to `.mootant/report.html` in the root of the project, and the
-run prints its path after the terminal report. Add `.mootant` to `.gitignore`.
+The run prints the path of the file after the terminal report. Add the file to
+`.gitignore`.
 
-To write the report on every run, or to another path, set `html` in the run
-settings of the [configuration](/guide/configuration#html):
+To write the report on every run, set `report` in the run settings of the
+[configuration](/guide/configuration#report):
 
 ```ts
 export default defineConfig({
   run: {
-    html: 'reports/mutation.html',
+    report: 'mootant.html',
   },
 })
 ```
 
-`--no-html` skips it for one run. A re-check of single mutants with `--mutant`
-writes no report unless it has `--html`, so the report of the whole run stays.
+`--no-report` skips it for one run. A re-check of single mutants with `--mutant`
+writes no report unless it has `--report`, so the report of the whole run stays.
 
 To run from the page and see the results of each run as it ends, use the
-[browser UI](/guide/ui). There, a report file holds only the run that wrote it.
+[browser UI](/guide/ui).
 
 ## What it shows
 
@@ -119,7 +119,7 @@ and agents can read it without opening the HTML.
   mutant or from the start of the open file
 - <kbd>Esc</kbd>: close the mutant or the skipped change
 
-Every page and mutant has its own address, such as `report.html#/mutant/q31p`,
+Every page and mutant has its own address, such as `mootant.html#/mutant/q31p`,
 to share or bookmark.
 
 ## Before you share it
