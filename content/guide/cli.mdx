@@ -87,10 +87,13 @@ so a shell shows these exit codes:
 | SIGTERM         | 143             |
 | SIGHUP          | 129             |
 
+Verdicts from completed steps of the run go to the
+[cache](/guide/configuration#cache), so the next run tests only the rest.
+
 Cleanup has a five-second limit. Later signals wait for it. If cleanup takes
 longer, such as when global setup or teardown hangs, Mootant removes its own
-temporary files and exits. Temporary files created by the test runner may
-remain.
+temporary files and exits without saving verdicts. Temporary files created by
+the test runner may remain.
 
 With Vitest, two limits apply:
 
