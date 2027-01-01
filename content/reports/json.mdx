@@ -104,6 +104,7 @@ the ones that reached it. Timings vary between runs.
     "totalFiles": 1,
     "passed": false
   },
+  "mootantVersion": "0.7.0",
   "schemaVersion": 6,
   "diagnostics": [],
   "command": "run",
@@ -144,15 +145,17 @@ the ones that reached it. Timings vary between runs.
 
 Both `run` and `list` use these fields, in either format:
 
-| Field           | Meaning                                                                                               |
-| --------------- | ----------------------------------------------------------------------------------------------------- |
-| `schemaVersion` | Version of the report format, currently `6`                                                           |
-| `command`       | `"run"`, or `"list"` for [listing mutants](#list-without-running-tests)                               |
-| `preset`        | The `--preset` id, or the ids in [`extends`](/guide/configuration#presets), comma-separated           |
-| `diagnostics`   | Problems found while listing or running mutants                                                       |
-| `summary`       | Counts of files and mutants; a run adds scores and timings                                            |
-| `mutants`       | Mutants to act on, or every mutant for `list` and `run --all`                                         |
-| `since`         | With `--since`, `{ "ref": "origin/main", "base": "…" }`: the given revision and its merge-base commit |
+| Field            | Meaning                                                                                                                                                                    |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `mootantVersion` | Version of Mootant that produced the report; verdicts of different versions are not comparable                                                                             |
+| `schemaVersion`  | Version of the report format, currently `6`                                                                                                                                |
+| `command`        | `"run"`, or `"list"` for [listing mutants](#list-without-running-tests)                                                                                                    |
+| `preset`         | The `--preset` id, or the ids in [`extends`](/guide/configuration#presets), comma-separated                                                                                |
+| `plugins`        | Versions of the [plugins](/plugins/overview) by namespace, such as `{ "date": "0.1.0" }`, or `null` when a plugin has none; absent from the compact report without plugins |
+| `diagnostics`    | Problems found while listing or running mutants                                                                                                                            |
+| `summary`        | Counts of files and mutants; a run adds scores and timings                                                                                                                 |
+| `mutants`        | Mutants to act on, or every mutant for `list` and `run --all`                                                                                                              |
+| `since`          | With `--since`, `{ "ref": "origin/main", "base": "…" }`: the given revision and its merge-base commit                                                                      |
 
 A run also has:
 

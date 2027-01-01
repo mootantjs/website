@@ -117,3 +117,6 @@ plugin from the package, by name or as the default export:
 Take the types from `mootant` with `import type`: the built JavaScript then
 doesn't load Mootant. Add `mootant` to `peerDependencies` with the versions you
 tested the plugin with, since users install Mootant themselves.
+
+Add `version` to the plugin object, the same as in `package.json`. JSON and HTML
+reports show it, which tells runs with different versions of the plugin apart.
