@@ -153,7 +153,7 @@ function runNode(
 async function createReport(): Promise<string> {
   await runNode(
     path.join(root, 'node_modules', 'mootant', 'bin', 'mootant.js'),
-    ['run', '--html'],
+    ['run', '--report', path.join(output, 'report.html')],
     project,
   )
   let report = await readFile(path.join(output, 'report.html'), 'utf8')

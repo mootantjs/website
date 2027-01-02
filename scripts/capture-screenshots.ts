@@ -112,7 +112,9 @@ function readAddress(
  * Captures the overview of the HTML report.
  */
 async function captureReport(): Promise<void> {
-  execFileSync(process.execPath, [cli, 'run', '--html'], { cwd: project })
-  let report = pathToFileURL(path.join(project, '.mootant', 'report.html'))
-  await capture('report-overview', report.href, '#main')
+  let file = path.join(project, '.mootant', 'report.html')
+  execFileSync(process.execPath, [cli, 'run', '--report', file], {
+    cwd: project,
+  })
+  await capture('report-overview', pathToFileURL(file).href, '#main')
 }
