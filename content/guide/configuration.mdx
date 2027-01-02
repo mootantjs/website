@@ -518,8 +518,8 @@ count, and neither do errors in code that the mutant makes unreachable.
 The check runs in every run, also when the verdicts come from the cache. Files
 that the root `tsconfig.json` leaves out, files of projects it references, and
 files that have type errors as they are stay unchecked. The check needs a
-`typescript` with a JavaScript API, which TypeScript 7 does not have; without
-one, or when `tsconfig.json` has an error, the run warns with
+`typescript` with a stable API, which TypeScript 7.0 does not have; without one,
+or when `tsconfig.json` has an error, the run warns with
 [`typecheck-skipped`](/reports/diagnostics#type-check).
 
 ### `report`
