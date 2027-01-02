@@ -109,12 +109,15 @@ function readAddress(
 }
 
 /**
- * Captures the overview of the HTML report.
+ * Captures the overview of the HTML report. The header of the report shows the
+ * command as it was run, so the path of the file is relative to the project: an
+ * absolute one would put the home directory in the screenshot.
  */
 async function captureReport(): Promise<void> {
-  let file = path.join(project, '.mootant', 'report.html')
+  let file = '.mootant/report.html'
   execFileSync(process.execPath, [cli, 'run', '--report', file], {
     cwd: project,
   })
-  await capture('report-overview', pathToFileURL(file).href, '#main')
+  let { href } = pathToFileURL(path.join(project, file))
+  await capture('report-overview', href, '#main')
 }
